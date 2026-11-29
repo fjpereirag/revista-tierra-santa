@@ -861,7 +861,13 @@ html.ts-con-cursor, html.ts-con-cursor a, html.ts-con-cursor button, html.ts-con
 .ts-caminos__mapa { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(205, 180, 143, .25); }
 .ts-caminos__mapa img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ts-curva); }
 .ts-caminos__mapa:hover img { transform: scale(1.04); }
+.ts-caminos--claro { background: var(--ts-crema); color: var(--ts-tinta); }
+.ts-caminos--claro .ts-caminos__par { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.ts-caminos--claro .ts-caminos__titulo { color: var(--ts-tinta); }
+.ts-caminos--claro .ts-caminos__texto p:not(.ts-rotulo) { color: var(--ts-pizarra); }
+.ts-caminos--claro .ts-caminos__mapa { box-shadow: 0 30px 60px -34px rgba(20, 33, 49, .55), 0 0 0 1px rgba(20, 33, 49, .08); }
 @media (max-width: 860px) {
   .ts-caminos__par { grid-template-columns: 1fr; }
   .ts-caminos__mapa { order: -1; }
+  .ts-caminos--claro .ts-caminos__par { grid-template-columns: 1fr; }
 }

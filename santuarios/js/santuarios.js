@@ -3,6 +3,18 @@
 import { MAPA } from '../../caminos/js/mapa.js';
 import { creaRelieve } from '../../caminos/js/relieve.js';
 import { GRUPOS, SANTUARIOS, SIGLO } from './datos.js';
+import { L, t, numero, nombre, fecha, aplica, PORTADA, cambiaIdioma } from './idioma.js';
+
+await aplica(GRUPOS, SANTUARIOS, SIGLO);
+document.title = `${t('titulo')} · Revista Tierra Santa`;
+document.querySelector('meta[name="description"]')?.setAttribute('content', t('desc'));
+document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = t(e.dataset.t, { n: numero(SANTUARIOS.length) }); });
+document.querySelectorAll('[data-t-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.tAria)));
+document.querySelector('.cm-marca')?.setAttribute('href', PORTADA);
+document.querySelectorAll('.cm-idiomas [data-l]').forEach((a) => {
+  if (a.dataset.l === L) a.setAttribute('aria-current', 'true');
+  a.addEventListener('click', (e) => { e.preventDefault(); if (a.dataset.l !== L) cambiaIdioma(a.dataset.l); });
+});
 
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (s) => document.querySelector(s);
@@ -14,14 +26,13 @@ const YW = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
 const P = ([lon, lat]) => [((lon + 180) / 360 - MAPA.x0) * MAPA.s, (YW(lat) - MAPA.y0) * MAPA.s];
 function el(tag, at = {}, padre) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (padre) padre.append(e); return e; }
 const REVISTA = 'https://revistatierrasanta.com/revistas/';
-const NUM = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez'];
 
 /* regiones para filtrar la lista */
 const REGIONES = [
-  { id: 'jerusalen', nombre: 'Jerusalén', grupos: ['jerusalen'] },
-  { id: 'judea', nombre: 'Belén y Judea', grupos: ['belen', 'ainkarem', 'emaus', 'ramla', 'jafa'] },
-  { id: 'galilea', nombre: 'Galilea', grupos: ['nazaret', 'cana', 'tabor', 'galilea'] },
-  { id: 'jordan', nombre: 'El Jordán', grupos: ['jordan', 'nebo'] },
+  { id: 'jerusalen', nombre: nombre('Jerusalén'), grupos: ['jerusalen'] },
+  { id: 'judea', nombre: nombre('Belén y Judea'), grupos: ['belen', 'ainkarem', 'emaus', 'ramla', 'jafa'] },
+  { id: 'galilea', nombre: nombre('Galilea'), grupos: ['nazaret', 'cana', 'tabor', 'galilea'] },
+  { id: 'jordan', nombre: nombre('El Jordán'), grupos: ['jordan', 'nebo'] },
 ];
 const grupoDe = Object.fromEntries(GRUPOS.flatMap((g) => g.santuarios.map((id) => [id, g])));
 const ORDEN = GRUPOS.flatMap((g) => g.santuarios.map((id) => SANTUARIOS.find((s) => s.id === id)));
@@ -43,20 +54,20 @@ const lagos = el('path', { class: 'm-lago', d: MAPA.lagos }, svg);
 const rios = el('path', { class: 'm-rio', d: MAPA.rios }, svg);
 const ROTULOS = [['Mar Mediterráneo', 34.25, 32.2, 'mar'], ['Mar Muerto', 35.5, 31.45, 'lago'], ['Mar de Galilea', 35.6, 32.77, 'lago'], ['Jordán', 35.6, 32.3, 'rio'],
   ['Galilea', 35.25, 32.98, 'region'], ['Samaría', 35.15, 32.3, 'region'], ['Judea', 35.0, 31.45, 'region'], ['Jordania', 36.0, 31.95, 'region']];
-const rotulos = ROTULOS.map(([n, lon, lat, tipo]) => { const [x, y] = P([lon, lat]); const t = el('text', { class: `m-et ${tipo}`, x, y, 'text-anchor': 'middle' }, svg); t.textContent = n; t.dataset.tipo = tipo; return t; });
+const rotulos = ROTULOS.map(([n, lon, lat, tipo]) => { const [x, y] = P([lon, lat]); const r = el('text', { class: `m-et ${tipo}`, x, y, 'text-anchor': 'middle' }, svg); r.textContent = nombre(n); r.dataset.tipo = tipo; return r; });
 
 /* un alfiler por lugar, con el número de santuarios */
 const gPins = el('g', {}, svg), gNombres = el('g', {}, svg);
 for (const g of GRUPOS) {
   const [x, y] = P(g.p);
   g._xy = [x, y];
-  const pin = el('g', { class: 'sl-pin', role: 'button', tabindex: 0, 'aria-label': `${g.nombre}: ${g.santuarios.length} santuarios` }, gPins);
+  const pin = el('g', { class: 'sl-pin', role: 'button', tabindex: 0, 'aria-label': `${g.nombre}: ${t('santuarios', { n: g.santuarios.length })}` }, gPins);
   el('circle', { cx: x, cy: y }, pin);
   const n = el('text', { x, y }, pin); n.textContent = g.santuarios.length;
   pin.addEventListener('click', () => { if (!arrastrado) verLugar(g.id); });
   pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') verLugar(g.id); });
   g._pin = pin;
-  const t = el('text', { class: 'm-nombre', 'data-x': x, 'data-y': y }, gNombres); t.textContent = g.nombre; g._nombre = t;
+  const et = el('text', { class: 'm-nombre', 'data-x': x, 'data-y': y }, gNombres); et.textContent = g.nombre; g._nombre = et;
 }
 
 /* ================================================================ vista: acercar, alejar, arrastrar (como en «Caminos hacia Dios») */
@@ -188,16 +199,16 @@ function tarjeta(s) {
 }
 function pintaLista() {
   const grupos = GRUPOS.filter((g) => (!regionVista || REGIONES.find((r) => r.id === regionVista).grupos.includes(g.id)) && (!lugarVisto || g.id === lugarVisto));
-  panel.innerHTML = `<p class="p-antes">${SANTUARIOS.length === 28 ? 'Veintiocho' : SANTUARIOS.length} santuarios</p><h2 class="p-titulo">Custodios de los Santos Lugares</h2>
-    <p class="p-intro">Los franciscanos cuidan los lugares donde nació, vivió, murió y resucitó Jesús, y acogen a los peregrinos que llegan de todo el mundo. Toca un santuario para verlo.</p>
-    <div class="p-grupos" role="group" aria-label="Ver solo una región">
-      <button type="button" data-r="" aria-pressed="${!regionVista && !lugarVisto}">Todos</button>
+  panel.innerHTML = `<p class="p-antes">${t('santuarios', { n: numero(SANTUARIOS.length) })}</p><h2 class="p-titulo">${t('panelTitulo')}</h2>
+    <p class="p-intro">${t('panelIntro')}</p>
+    <div class="p-grupos" role="group" aria-label="${t('regionAria')}">
+      <button type="button" data-r="" aria-pressed="${!regionVista && !lugarVisto}">${t('todos')}</button>
       ${REGIONES.map((r) => `<button type="button" data-r="${r.id}" aria-pressed="${regionVista === r.id}">${esc(r.nombre)}</button>`).join('')}
     </div>
-    ${lugarVisto ? `<button class="p-volver" type="button" id="quita-lugar">← Todos los lugares</button>` : ''}
-    ${grupos.map((g) => `<section class="p-grupo"><h3>${esc(g.nombre)}<small>${g.santuarios.length === 1 ? '1 santuario' : `${(NUM[g.santuarios.length] || g.santuarios.length).toLowerCase()} santuarios`}</small></h3>
+    ${lugarVisto ? `<button class="p-volver" type="button" id="quita-lugar">${t('todosLugares')}</button>` : ''}
+    ${grupos.map((g) => `<section class="p-grupo"><h3>${esc(g.nombre)}<small>${g.santuarios.length === 1 ? t('unSantuario') : t('santuarios', { n: numero(g.santuarios.length).toLowerCase() })}</small></h3>
       <ul class="sl-lista">${g.santuarios.map((id) => tarjeta(SANTUARIOS.find((s) => s.id === id))).join('')}</ul></section>`).join('')}
-    <p class="sl-aviso">Los vídeos son recreaciones animadas creadas con IA a partir de fotografías; no son grabaciones documentales exactas. Textos y vídeos: web «Huellas franciscanas».</p>`;
+    <p class="sl-aviso">${t('aviso')}</p>`;
   panel.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => abre(b.dataset.s)));
   panel.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => verRegion(b.dataset.r || null)));
   $('#quita-lugar')?.addEventListener('click', () => verRegion(null));
@@ -219,46 +230,46 @@ function verLugar(id) {
 /* la ficha de un santuario */
 function bloqueSiglo(s) {
   const c = SIGLO[s.id]; if (!c) return '';
-  return `<section class="sl-siglo"><h4>Hace un siglo en la revista</h4>
+  return `<section class="sl-siglo"><h4>${t('siglo')}</h4>
     <div class="sl-comp" style="--corte:50%">
-      <img src="media/siglo-${s.id}-hoy.webp" alt="Hoy: ${esc(s.nombre)}" loading="lazy">
-      <div class="sl-antes"><img src="media/siglo-${s.id}-antes.webp" alt="${esc(c.pie)} · revista Tierra Santa, ${esc(c.fecha)}" loading="lazy"></div>
-      <span class="sl-et e1" aria-hidden="true">${esc(c.fecha.replace(/.* /, ''))}</span><span class="sl-et e2" aria-hidden="true">Hoy</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Deslizar entre la foto de la revista y la de hoy">
+      <img src="media/siglo-${s.id}-hoy.webp" alt="${esc(t('hoyAlt', { s: s.nombre }))}" loading="lazy">
+      <div class="sl-antes"><img src="media/siglo-${s.id}-antes.webp" alt="${esc(t('revistaAlt', { p: c.pie, f: c.fecha }))}" loading="lazy"></div>
+      <span class="sl-et e1" aria-hidden="true">${esc(c.fecha.replace(/.* /, ''))}</span><span class="sl-et e2" aria-hidden="true">${t('hoy')}</span>
+      <input type="range" min="0" max="100" value="50" aria-label="${t('deslizar')}">
     </div>
     <blockquote>«${esc(c.cita)}»<cite>${esc(c.num)} · ${esc(c.fecha)}${c.citaNota ? ` · ${esc(c.citaNota)}` : ''}</cite></blockquote>
     <p>${esc(c.hoy)}</p>
-    <small>Foto de hoy: <a href="${c.credUrl}" target="_blank" rel="noopener">${esc(c.cred)}</a></small></section>`;
+    <small>${t('fotoHoy')} <a href="${c.credUrl}" target="_blank" rel="noopener">${esc(c.cred)}</a></small></section>`;
 }
 function bloqueRevista(s) {
   const r = s.revista; if (!r) return '';
-  return `<section class="sl-revista"><h4>En la revista · ${r.total} números hablan de este lugar</h4>
-    <div class="sl-portadas">${r.numeros.map((m) => `<a href="${REVISTA}${m.s}/" target="_blank" rel="noopener" title="Revista nº ${esc(m.l)}${m.fecha ? ' · ' + esc(m.fecha) : ''}">
-      <img src="../${m.i}" alt="Portada del nº ${esc(m.l)}" loading="lazy" decoding="async"><span>nº ${esc(m.l)}</span></a>`).join('')}</div>
-    <small>Los números donde más páginas se le dedican. Cada portada lleva a la revista completa.</small></section>`;
+  return `<section class="sl-revista"><h4>${t('enRevista', { n: r.total })}</h4>
+    <div class="sl-portadas">${r.numeros.map((m) => `<a href="${REVISTA}${m.s}/" target="_blank" rel="noopener" title="${esc(t('revistaN', { n: m.l }))}${m.fecha ? ' · ' + esc(fecha(m.fecha)) : ''}">
+      <img src="../${m.i}" alt="${esc(t('portadaN', { n: m.l }))}" loading="lazy" decoding="async"><span>nº ${esc(m.l)}</span></a>`).join('')}</div>
+    <small>${t('revistaNota')}</small></section>`;
 }
 function pintaFicha() {
   const s = actual, g = grupoDe[s.id], i = ORDEN.indexOf(s);
-  const wa = `https://wa.me/?text=${encodeURIComponent(`${s.nombre} · ${s.lugar}\nSantos Lugares custodiados por los franciscanos: ${location.href.split('#')[0]}#${s.id}`)}`;
-  panel.innerHTML = `<button class="p-volver" type="button" id="volver">← Todos los santuarios</button>
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${s.nombre} · ${s.lugar}\n${t('whatsapp')}: ${location.href.split('#')[0]}#${s.id}`)}`;
+  panel.innerHTML = `<button class="p-volver" type="button" id="volver">${t('volver')}</button>
     <article class="p-ficha sl-ficha">
-      <p class="p-ficha__num">${esc(g.nombre)} · ${g.santuarios.indexOf(s.id) + 1} de ${g.santuarios.length}</p>
+      <p class="p-ficha__num">${esc(g.nombre)} · ${t('deN', { i: g.santuarios.indexOf(s.id) + 1, n: g.santuarios.length })}</p>
       <h2 class="p-ficha__lugar">${esc(s.nombre)}</h2>
       <figure class="sl-video"><video src="${s.video}" poster="${s.poster}" playsinline muted loop preload="metadata" ${quieto ? 'controls' : 'autoplay controls'}></video>
-        <figcaption>Recreación animada creada con IA a partir de fotografías; no es una grabación documental exacta.</figcaption></figure>
-      <h4>El lugar</h4><p class="p-texto">${esc(s.intro)}</p>
-      ${s.recuerda ? `<h4>Qué recordamos</h4><p class="p-texto">${esc(s.recuerda)}</p>` : ''}
-      ${s.fijate ? `<h4>Fíjate en</h4><p class="p-texto">${esc(s.fijate)}</p>` : ''}
+        <figcaption>${t('videoIA')}</figcaption></figure>
+      <h4>${t('lugar')}</h4><p class="p-texto">${esc(s.intro)}</p>
+      ${s.recuerda ? `<h4>${t('recuerda')}</h4><p class="p-texto">${esc(s.recuerda)}</p>` : ''}
+      ${s.fijate ? `<h4>${t('fijate')}</h4><p class="p-texto">${esc(s.fijate)}</p>` : ''}
       ${bloqueSiglo(s)}
-      ${s.rezo ? `<section class="p-ayuda"><small>Para rezar</small><h4>${esc(s.rezo.titulo)}</h4>${s.rezo.textos.map((t) => `<p>${esc(t)}</p>`).join('')}</section>` : ''}
+      ${s.rezo ? `<section class="p-ayuda"><small>${t('rezar')}</small><h4>${esc(s.rezo.titulo)}</h4>${s.rezo.textos.map((t) => `<p>${esc(t)}</p>`).join('')}</section>` : ''}
       ${bloqueRevista(s)}
       <div class="p-acciones">
-        ${s.custodia ? `<a href="${s.custodia}" target="_blank" rel="noopener">Ficha en la Custodia ↗</a>` : ''}
-        <a href="${wa}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+        ${s.custodia ? `<a href="${s.custodia}" target="_blank" rel="noopener">${t('custodia')}</a>` : ''}
+        <a href="${wa}" target="_blank" rel="noopener">${t('compartir')}</a>
       </div>
       <div class="p-nav">
-        <button type="button" id="ant" ${i === 0 ? 'disabled' : ''}>← Anterior</button>
-        <button type="button" class="siguiente" id="sig" ${i === ORDEN.length - 1 ? 'disabled' : ''}>Siguiente →</button>
+        <button type="button" id="ant" ${i === 0 ? 'disabled' : ''}>${t('anterior')}</button>
+        <button type="button" class="siguiente" id="sig" ${i === ORDEN.length - 1 ? 'disabled' : ''}>${t('siguiente')}</button>
       </div>
     </article>`;
   $('#volver').addEventListener('click', () => { actual = null; pintaLista(); marca(); if (lugarVisto) verLugar(lugarVisto); else if (regionVista) verRegion(regionVista); else { todo(); colocaPanel(panel); } history.replaceState(null, '', location.pathname + location.search); });
