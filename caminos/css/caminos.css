@@ -52,7 +52,7 @@ a { color: inherit; }
 .m-et.mar, .m-et.lago, .m-et.rio { font-style: italic; fill: #5f8089; letter-spacing: .08em; }
 .m-ruta { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity .6s var(--curva); }
 .m-ruta.tenue { opacity: .55; }
-.m-ruta.apagada { opacity: .12; }
+.m-ruta.apagada { opacity: 0; pointer-events: none; }   /* solo se ven los caminos marcados */
 .m-avance { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .m-parada { cursor: pointer; }
 .m-parada circle { stroke: #fff; transition: r .3s; }
