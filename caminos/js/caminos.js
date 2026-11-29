@@ -80,11 +80,17 @@ function vuela(cx, cy, w, ms = 1100) {
   };
   animando = requestAnimationFrame(paso);
 }
-function encuadra(caja, margen = 1.3, minimo = 70) {
-  const { cw, ch } = lado();
-  const bw = caja[2] - caja[0], bh = caja[3] - caja[1];
-  const w = Math.max(bw * margen, bh * margen * cw / ch, minimo);
-  vuela((caja[0] + caja[2]) / 2, (caja[1] + caja[3]) / 2, w);
+/* lo que queda libre del mapa en píxeles: abajo tapa la barra de caminos; a la derecha van los nombres */
+function huecos() {
+  const { cw } = lado(), movil = cw < 600;
+  return { izq: movil ? 22 : 40, der: movil ? 112 : 150, arr: movil ? 26 : 40, aba: (tiempo.offsetHeight || 50) + (movil ? 30 : 40) };
+}
+function encuadra(caja, minimo = 70, ms) {
+  const { cw, ch } = lado(), h = huecos();
+  const bw = Math.max(caja[2] - caja[0], 1), bh = Math.max(caja[3] - caja[1], 1);
+  const w = Math.min(Math.max(bw * cw / Math.max(cw - h.izq - h.der, 80), bh * cw / Math.max(ch - h.arr - h.aba, 80), minimo), maxW());
+  const k = w / cw;   // unidades por píxel al final del vuelo
+  vuela((caja[0] + caja[2]) / 2 + ((h.der - h.izq) / 2) * k, (caja[1] + caja[3]) / 2 + ((h.aba - h.arr) / 2) * k, w, ms);
 }
 const todo = () => vuela(W / 2, H / 2, maxW());
 
@@ -143,13 +149,13 @@ function redibuja() {
     const ver = tipo === 'region' ? vb.w > 260 : tipo === 'mar' ? vb.w > 120 : vb.w < 520;
     t.style.display = ver ? '' : 'none';
   });
-  for (const c of CAMINOS) c._ruta.setAttribute('stroke-width', (actual === c ? 2.4 : 2.2) * k);
-  if (avance) avance.setAttribute('stroke-width', 4.2 * k);
+  for (const c of CAMINOS) c._ruta.setAttribute('stroke-width', (actual === c ? 3.4 : 3.2) * k);
+  if (avance) avance.setAttribute('stroke-width', 6 * k);
   viajero.setAttribute('r', 6 * k); viajero.setAttribute('stroke-width', 2 * k);
   halo.setAttribute('r', 13 * k); halo.setAttribute('stroke-width', 2 * k);
   gParadas.querySelectorAll('.m-parada').forEach((g) => {
     const c = g.querySelector('circle'), t = g.querySelector('text');
-    c.setAttribute('r', (actual ? 9.5 : 4) * k); c.setAttribute('stroke-width', 1.6 * k);
+    c.setAttribute('r', (actual ? 10 : 5) * k); c.setAttribute('stroke-width', 1.6 * k);
     if (t) t.setAttribute('font-size', 10 * k);
   });
   colocaNombres();
@@ -162,11 +168,12 @@ function colocaNombres() {
   for (const t of lista) {
     const x = +t.dataset.x, y = +t.dataset.y, dx = (actual ? 14 : 8) * k;
     t.setAttribute('font-size', 12.5 * k); t.setAttribute('stroke-width', 3.5 * k);
-    const ancho = t.textContent.length * 7.4 * k, alto = 16 * k;
+    const ancho = t.textContent.length * 8 * k, alto = 16 * k;
     let caja = null;
-    for (const lado of [1, -1]) {   // primero a la derecha; si choca, a la izquierda
+    const dentro = (cj) => cj[0] >= vb.x + 4 * k && cj[2] <= vb.x + vb.w - 4 * k;   // que no quede cortado por el borde
+    for (const lado of [1, -1]) {   // primero a la derecha; si choca o se sale, a la izquierda
       const x0 = lado > 0 ? x + dx : x - dx - ancho, cj = [x0, y - alto / 2, x0 + ancho, y + alto / 2];
-      if (!puestos.some((p) => !(cj[2] < p[0] || p[2] < cj[0] || cj[3] < p[1] || p[3] < cj[1]))) { caja = cj; t.setAttribute('text-anchor', lado > 0 ? 'start' : 'end'); t.setAttribute('x', lado > 0 ? x + dx : x - dx); break; }
+      if (dentro(cj) && !puestos.some((p) => !(cj[2] < p[0] || p[2] < cj[0] || cj[3] < p[1] || p[3] < cj[1]))) { caja = cj; t.setAttribute('text-anchor', lado > 0 ? 'start' : 'end'); t.setAttribute('x', lado > 0 ? x + dx : x - dx); break; }
     }
     t.setAttribute('y', y + 4.2 * k);
     t.style.display = caja ? '' : 'none';
@@ -244,8 +251,7 @@ function pintaFicha() {
       <h3 class="p-ficha__lugar">${esc(p.lugar)}</h3>
       <blockquote class="p-cita">${esc(p.cita[1])}<cite>${esc(p.cita[0])}</cite></blockquote>
       <p class="p-texto">${esc(p.texto)}</p>
-      ${p.ayuda ? `<section class="p-ayuda"><small>Cómo te ayuda a ti</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p>
-        ${p.mas ? `<a href="${p.mas[0]}" target="_blank" rel="noopener">Profundizar en «${esc(p.mas[1])}» ↗</a>` : ''}</section>` : ''}
+      ${p.ayuda ? `<section class="p-ayuda"><small>Cómo te ayuda a ti</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p></section>` : ''}
       <div class="p-rezar"><small>Para rezar</small><p>${esc(p.pregunta)}</p></div>
       <div class="p-acciones">
         <a href="${biblia(p.biblia)}" target="_blank" rel="noopener">Leer en la Biblia ↗</a>
@@ -283,25 +289,33 @@ function abre(c, i) {
   actual = c; parada = i;
   if (nuevo) recorrido = 0;
   marcaRutas(); pintaParadas(); pintaTiempo(); pintaFicha();
-  if (nuevo && i === 0) encuadra(c._caja, 1.25, 80);
+  if (nuevo && i === 0) encuadra(c._caja, 80);
   avanza(c._hasta[i]); redibuja();
   history.replaceState(null, '', `#${c.id}/${i + 1}`);
-  if (matchMedia('(max-width: 860px)').matches) panel.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' });
+  colocaPanel(nuevo && i === 0 ? panel : panel.querySelector('.p-ficha'));
   if (!nuevo || i > 0) acercaParada();
 }
 function ir(i) {
   if (!actual || i < 0 || i >= actual.paradas.length) return;
   parada = i; pintaParadas(); pintaFicha(); avanza(actual._hasta[i]); redibuja(); acercaParada();
   history.replaceState(null, '', `#${actual.id}/${i + 1}`);
-  panel.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+  colocaPanel(panel.querySelector('.p-ficha'));
+}
+/* en el móvil el mapa se queda fijo arriba: subimos la página para que lo que hay que leer empiece justo debajo */
+function colocaPanel(objetivo) {
+  if (!matchMedia('(max-width: 860px)').matches) { panel.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }); return; }
+  const tapa = $('.cm-mapa').getBoundingClientRect().bottom;
+  const y = scrollY + objetivo.getBoundingClientRect().top - tapa - 10;
+  scrollTo({ top: Math.max(0, y), behavior: quieto ? 'auto' : 'smooth' });
 }
 /* al cambiar de parada, el mapa la centra sin perder de vista el resto del camino */
 function acercaParada() {
   const c = actual, ps = c.paradas.map((q) => P(q.p)), [x, y] = ps[parada];
   // tan cerca como pidan las paradas vecinas: en Galilea se acerca mucho, en el camino a Egipto se aleja
-  const vecinas = [ps[parada - 1], ps[parada + 1]].filter(Boolean).map((q) => Math.hypot(q[0] - x, q[1] - y));
-  const d = Math.max(...vecinas, 20);
-  vuela(x, y, Math.min(Math.max(d * 2.8, 42), maxW()), 1000);
+  const vis = [ps[parada - 1], ps[parada], ps[parada + 1]].filter(Boolean);
+  const xs = vis.map((q) => q[0]), ys = vis.map((q) => q[1]);
+  encuadra([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 42, 1000);
+  void x; void y;
 }
 function cierra() {
   actual = null; parada = 0; recorrido = 0; cancelAnimationFrame(anVia);
@@ -318,6 +332,7 @@ addEventListener('keydown', (e) => {
 });
 
 /* ================================================================ arranque */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // que el navegador no nos mueva la página al recargar
 pon({ x: 0, y: 0, w: maxW() });
 pintaLista(); pintaTiempo(); pintaParadas(); marcaRutas(); redibuja();
 const [id, n] = decodeURIComponent(location.hash.slice(1)).split('/');
