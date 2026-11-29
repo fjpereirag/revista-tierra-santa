@@ -33,6 +33,7 @@ const UI = {
     final: 'Has llegado al final del camino de {c}.', completo: 'Recorrer el camino completo en «{w}» ↗',
     foto: 'Foto', dominio: 'Dominio público', ampliar: 'Ampliar la foto de {l}', cerrar: 'Cerrar', noJs: 'Esta página necesita JavaScript para mostrar el mapa.',
     desc: 'Un atlas de los caminos de la Biblia, de Abrahán a los apóstoles, sobre el mapa del Mediterráneo.',
+    santos: 'Hoy, en los Santos Lugares', santosNota: 'Santuario que custodian los franciscanos',
   },
   en: {
     titulo: 'Paths to God', h1a: 'Paths', h1b: 'to God', antes: 'A Bible atlas',
@@ -46,6 +47,7 @@ const UI = {
     final: 'You have reached the end of the journey: {c}.', completo: 'Follow the whole journey in «{w}» (in Spanish) ↗',
     foto: 'Photo', dominio: 'Public domain', ampliar: 'Enlarge the photo of {l}', cerrar: 'Close', noJs: 'This page needs JavaScript to show the map.',
     desc: 'An atlas of the journeys of the Bible, from Abraham to the apostles, on the map of the Mediterranean.',
+    santos: 'Today, in the Holy Places', santosNota: 'Sanctuary cared for by the Franciscans',
   },
   it: {
     titulo: 'Cammini verso Dio', h1a: 'Cammini', h1b: 'verso Dio', antes: 'Un atlante della Bibbia',
@@ -59,6 +61,7 @@ const UI = {
     final: 'Sei arrivato alla fine del cammino: {c}.', completo: 'Percorri il cammino completo in «{w}» (in spagnolo) ↗',
     foto: 'Foto', dominio: 'Pubblico dominio', ampliar: 'Ingrandisci la foto di {l}', cerrar: 'Chiudi', noJs: 'Questa pagina ha bisogno di JavaScript per mostrare la mappa.',
     desc: 'Un atlante dei cammini della Bibbia, da Abramo agli apostoli, sulla mappa del Mediterraneo.',
+    santos: 'Oggi, nei Luoghi Santi', santosNota: 'Santuario custodito dai francescani',
   },
   pt: {
     titulo: 'Caminhos para Deus', h1a: 'Caminhos', h1b: 'para Deus', antes: 'Um atlas da Bíblia',
@@ -72,6 +75,7 @@ const UI = {
     final: 'Você chegou ao fim do caminho: {c}.', completo: 'Percorrer o caminho completo em «{w}» (em espanhol) ↗',
     foto: 'Foto', dominio: 'Domínio público', ampliar: 'Ampliar a foto de {l}', cerrar: 'Fechar', noJs: 'Esta página precisa de JavaScript para mostrar o mapa.',
     desc: 'Um atlas dos caminhos da Bíblia, de Abraão aos apóstolos, no mapa do Mediterrâneo.',
+    santos: 'Hoje, nos Lugares Santos', santosNota: 'Santuário guardado pelos franciscanos',
   },
 };
 export function t(clave, vars = {}) {

@@ -3,6 +3,7 @@ import { CAMINOS, GRUPOS, LUGARES, MONTES } from './datos.js';
 import { MAPA } from './mapa.js';
 import { creaRelieve } from './relieve.js';
 import { L, t, numero, aplica, biblia, PORTADA, cambiaIdioma } from './idioma.js';
+import { santuariosDe } from './santos-lugares.js';
 
 await aplica(CAMINOS, GRUPOS, LUGARES);   // en inglés, italiano o portugués se ponen sus textos
 /* los textos fijos de la página, en el idioma elegido */
@@ -202,8 +203,9 @@ function colocaNombres() {
     }
     if (!caja && t.classList.contains('es-actual')) {   // el nombre de la parada actual se ve siempre: hacia el lado con más sitio
       const der = x < vb.x + vb.w / 2;
-      t.setAttribute('text-anchor', der ? 'start' : 'end'); t.setAttribute('x', der ? x + dx : x - dx);
-      caja = der ? [x + dx, y - alto / 2, x + dx + ancho, y + alto / 2] : [x - dx - ancho, y - alto / 2, x - dx, y + alto / 2];
+      const x0 = Math.max(vb.x + 4 * k, Math.min(der ? x + dx : x - dx - ancho, vb.x + vb.w - 4 * k - ancho));   // y si no cabe a ningún lado, se mete dentro
+      t.setAttribute('text-anchor', 'start'); t.setAttribute('x', x0);
+      caja = [x0, y - alto / 2, x0 + ancho, y + alto / 2];
     }
     t.setAttribute('y', y + 4.2 * k);
     t.style.display = caja ? '' : 'none';
@@ -323,6 +325,8 @@ function pintaFicha() {
       <p class="p-texto">${esc(p.texto)}</p>
       ${p.ayuda ? `<section class="p-ayuda"><small>${t('ayuda')}</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p></section>` : ''}
       <div class="p-rezar"><small>${t('rezar')}</small><p>${esc(p.pregunta)}</p></div>
+      ${(() => { const sl = santuariosDe(c.id, parada + 1); return sl.length ? `<section class="p-santos"><small>${t('santos')}</small>
+        ${sl.map((s) => `<a href="${s.href}"><img src="${s.foto}" alt="" loading="lazy" decoding="async" width="96" height="54"><span><b>${esc(s.nombre)}</b><i>${esc(s.lugar)}</i></span><em aria-hidden="true">→</em></a>`).join('')}</section>` : ''; })()}
       <div class="p-acciones">
         <a href="${biblia(p.biblia)}" target="_blank" rel="noopener">${t('leer')}</a>
         <a href="${wa}" target="_blank" rel="noopener">${t('compartir')}</a>
