@@ -63,7 +63,7 @@ const defs = el('defs', {}, svg), clip = el('clipPath', { id: 'clip-tierra' }, d
 el('path', { d: MAPA.tierra }, clip);
 const capaRelieve = el('g', { class: 'm-relieve', 'clip-path': 'url(#clip-tierra)' }, svg);
 let relieve = null;
-try { relieve = creaRelieve({ svg, capa: capaRelieve, MAPA }); } catch { /* sin relieve */ }
+try { relieve = creaRelieve({ svg, capa: capaRelieve, MAPA, fuerza: .7 }); } catch { /* sin relieve */ }
 const lagos = el('path', { class: 'm-lago', d: MAPA.lagos }, svg);
 const rios = el('path', { class: 'm-rio', d: MAPA.rios }, svg);
 const ROTULOS = [['Mar Mediterráneo', 34.25, 32.2, 'mar'], ['Mar Muerto', 35.5, 31.45, 'lago'], ['Mar de Galilea', 35.6, 32.77, 'lago'], ['Jordán', 35.6, 32.3, 'rio'],

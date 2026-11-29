@@ -7,7 +7,7 @@ const URL_MOSAICO = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}
 const Z_BASE = 5, Z_MAX = 11, A_LA_VEZ = 6;
 const SOL_AZ = (315 * Math.PI) / 180, SOL_ALT = (40 * Math.PI) / 180;   // luz del noroeste, como en los atlas
 
-export function creaRelieve({ svg, capa, MAPA, url = URL_MOSAICO }) {
+export function creaRelieve({ svg, capa, MAPA, url = URL_MOSAICO, fuerza = 1 }) {   // fuerza < 1: relieve más suave (mapas de detalle)
   const NS = 'http://www.w3.org/2000/svg';
   const S = MAPA.s, cache = new Map(), cola = [];
   let activos = 0, gDetalle = null, zDetalle = 0, fallos = 0;
@@ -22,7 +22,7 @@ export function creaRelieve({ svg, capa, MAPA, url = URL_MOSAICO }) {
     for (let i = 0; i < N * N; i++) if (e[i] < 0) e[i] = 0;   // el fondo del mar no cuenta: el relieve solo va en tierra
     const metros = (40075016 * Math.cos(latDe(z, y))) / (N * 2 ** z);
     const exag = [7, 7, 7, 7, 7, 7, 5.5, 4.5, 3.5, 2.8, 2.2, 2][z] ?? 2;   // más exagerado cuanto más lejos se mira
-    const k = exag / (8 * metros), cz = Math.cos(Math.PI / 2 - SOL_ALT), sz = Math.sin(Math.PI / 2 - SOL_ALT);
+    const k = exag * fuerza / (8 * metros), cz = Math.cos(Math.PI / 2 - SOL_ALT), sz = Math.sin(Math.PI / 2 - SOL_ALT);
     const at = (x, yy) => e[Math.min(N - 1, Math.max(0, yy)) * N + Math.min(N - 1, Math.max(0, x))];
     for (let yy = 0; yy < N; yy++) for (let x = 0; x < N; x++) {
       const a = at(x - 1, yy - 1), b = at(x, yy - 1), c = at(x + 1, yy - 1), dd = at(x - 1, yy), f = at(x + 1, yy), g = at(x - 1, yy + 1), h = at(x, yy + 1), ii = at(x + 1, yy + 1);
@@ -90,8 +90,9 @@ export function creaRelieve({ svg, capa, MAPA, url = URL_MOSAICO }) {
     clearTimeout(espera);
     espera = setTimeout(() => {
       if (fallos > 12) return;   // sin conexión con los mosaicos: nos quedamos con lo que haya
-      const z = Math.max(Z_BASE + 1, Math.min(Z_MAX, Math.round(Math.log2(((anchoPantalla / vb.w) * S) / 256) + .4)));
-      const r = rango(z, vb);
+      let z = Math.max(Z_BASE + 1, Math.min(Z_MAX, Math.round(Math.log2(((anchoPantalla / vb.w) * S) / 256) + .4)));
+      let r = rango(z, vb);
+      while (z > Z_BASE + 1 && (r.x1 - r.x0 + 1) * (r.y1 - r.y0 + 1) > 48) { z -= 1; r = rango(z, vb); }   // demasiados mosaicos: un nivel menos, pero nunca sin detalle
       if ((r.x1 - r.x0 + 1) * (r.y1 - r.y0 + 1) > 48) return;
       let grupo = gDetalle;
       if (z !== zDetalle || !grupo) {
