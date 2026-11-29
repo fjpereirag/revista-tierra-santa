@@ -2,6 +2,19 @@
 import { CAMINOS, GRUPOS, LUGARES, MONTES } from './datos.js';
 import { MAPA } from './mapa.js';
 import { creaRelieve } from './relieve.js';
+import { L, t, numero, aplica, biblia, PORTADA, cambiaIdioma } from './idioma.js';
+
+await aplica(CAMINOS, GRUPOS, LUGARES);   // en inglés, italiano o portugués se ponen sus textos
+/* los textos fijos de la página, en el idioma elegido */
+document.title = `${t('titulo')} · Revista Tierra Santa`;
+document.querySelector('meta[name="description"]')?.setAttribute('content', t('desc'));
+document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = t(e.dataset.t, { n: numero(CAMINOS.length) }); });
+document.querySelectorAll('[data-t-aria]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.tAria)));
+document.querySelector('.cm-marca')?.setAttribute('href', PORTADA);
+document.querySelectorAll('.cm-idiomas [data-l]').forEach((a) => {
+  if (a.dataset.l === L) a.setAttribute('aria-current', 'true');
+  a.addEventListener('click', (e) => { e.preventDefault(); if (a.dataset.l !== L) cambiaIdioma(a.dataset.l); });
+});
 
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (s) => document.querySelector(s);
@@ -244,15 +257,14 @@ function avanza(hasta) {
 }
 
 /* ================================================================ panel */
-const biblia = (ref) => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/(\d+),(\d+)/g, '$1:$2'))}&version=BLP`;
 /* fotos de Wikimedia Commons (licencias libres): miniatura en la ficha y grande al pulsar */
 const foto = (f, ancho) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f[0])}?width=${ancho}`;
 const fichaFoto = (f) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f[0].replace(/ /g, '_'))}`;
-const licencia = (l) => l.replace(/^Public domain$/i, 'Dominio público');
-function creditoFoto(f) { return `Foto: ${esc(f[1])} · ${esc(licencia(f[2]))} · <a href="${fichaFoto(f)}" target="_blank" rel="noopener">Wikimedia Commons</a>`; }
+const licencia = (l) => l.replace(/^Public domain$/i, t('dominio'));
+function creditoFoto(f) { return `${t('foto')}: ${esc(f[1])} · ${esc(licencia(f[2]))} · <a href="${fichaFoto(f)}" target="_blank" rel="noopener">Wikimedia Commons</a>`; }
 const visor = document.createElement('div');
 visor.className = 'cm-visor'; visor.hidden = true; visor.setAttribute('role', 'dialog'); visor.setAttribute('aria-modal', 'true');
-visor.innerHTML = '<button type="button" class="cm-visor__cerrar" aria-label="Cerrar">×</button><img alt=""><p class="cm-visor__pie"></p>';
+visor.innerHTML = '<button type="button" class="cm-visor__cerrar" aria-label="' + t('cerrar') + '">×</button><img alt=""><p class="cm-visor__pie"></p>';
 document.body.append(visor);
 let volverA = null;
 function abreVisor(p) {
@@ -267,14 +279,14 @@ visor.addEventListener('click', (e) => { if (!e.target.closest('a')) cierraVisor
 const enlace = (c, i) => `${location.href.split('#')[0]}#${c.id}/${i + 1}`;
 
 function pintaLista() {
-  const cuantos = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince', 'Dieciséis', 'Diecisiete', 'Dieciocho', 'Diecinueve', 'Veinte'][CAMINOS.length] || CAMINOS.length;
+  const cuantos = numero(CAMINOS.length);
   const tarjeta = (c) => `<li><button class="p-camino" type="button" data-c="${c.id}" style="--c:${c.color}">
-      <i></i><b>${esc(c.nombre)}</b><small>${esc(c.epoca)}<br>${c.paradas.length} paradas</small><span>${esc(c.subtitulo)}</span></button></li>`;
+      <i></i><b>${esc(c.nombre)}</b><small>${esc(c.epoca)}<br>${c.paradas.length} ${t('paradas')}</small><span>${esc(c.subtitulo)}</span></button></li>`;
   const grupos = GRUPOS.filter((g) => !grupoVisto || g.id === grupoVisto);
-  panel.innerHTML = `<p class="p-antes">${cuantos} caminos</p><h2 class="p-titulo">Elige un camino</h2>
-    <p class="p-intro">Cada camino es una manera de buscar a Dios, o de dejarse encontrar por Él. Toca uno para recorrerlo parada a parada.</p>
-    <div class="p-grupos" role="group" aria-label="Ver solo un grupo">
-      <button type="button" data-g="" aria-pressed="${!grupoVisto}">Todos</button>
+  panel.innerHTML = `<p class="p-antes">${t('caminos', { n: cuantos })}</p><h2 class="p-titulo">${t('elige')}</h2>
+    <p class="p-intro">${t('panelIntro')}</p>
+    <div class="p-grupos" role="group" aria-label="${t('grupoAria')}">
+      <button type="button" data-g="" aria-pressed="${!grupoVisto}">${t('todos')}</button>
       ${GRUPOS.map((g) => `<button type="button" data-g="${g.id}" aria-pressed="${grupoVisto === g.id}">${esc(g.corto)}</button>`).join('')}
     </div>
     ${grupos.map((g) => `<section class="p-grupo"><h3>${esc(g.nombre)}<small>${esc(g.frase)}</small></h3>
@@ -294,33 +306,33 @@ function verGrupo(id) {
 
 function pintaFicha() {
   const c = actual, p = c.paradas[parada], ult = parada === c.paradas.length - 1;
-  const wa = `https://wa.me/?text=${encodeURIComponent(`${p.lugar} · ${c.nombre}\n${p.cita[1]} (${p.cita[0]})\n\nCaminos hacia Dios: ${enlace(c, parada)}`)}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${p.lugar} · ${c.nombre}\n${p.cita[1]} (${p.cita[0]})\n\n${t('titulo')}: ${enlace(c, parada)}`)}`;
   panel.style.setProperty('--color', c.color);
-  panel.innerHTML = `<button class="p-volver" type="button" id="volver">← Todos los caminos</button>
+  panel.innerHTML = `<button class="p-volver" type="button" id="volver">${t('volver')}</button>
     <div class="p-cab"><h2 class="p-titulo">${esc(c.nombre)}</h2><p>${esc(c.subtitulo)} · ${esc(c.epoca)}</p></div>
     <p class="p-resumen">${esc(c.resumen)}</p>
-    <ol class="p-puntos" aria-label="Paradas">${c.paradas.map((q, i) => `<li><button type="button" data-i="${i}" title="${esc(q.lugar)}" aria-label="${i + 1}. ${esc(q.lugar)}"
+    <ol class="p-puntos" aria-label="${t('puntos')}">${c.paradas.map((q, i) => `<li><button type="button" data-i="${i}" title="${esc(q.lugar)}" aria-label="${i + 1}. ${esc(q.lugar)}"
       ${i === parada ? 'aria-current="step"' : ''} class="${i < parada ? 'es-hecha' : ''}">${i + 1}</button></li>`).join('')}</ol>
     <article class="p-ficha">
-      <p class="p-ficha__num">Parada ${parada + 1} de ${c.paradas.length}</p>
+      <p class="p-ficha__num">${t('parada', { i: parada + 1, n: c.paradas.length })}</p>
       <h3 class="p-ficha__lugar">${esc(p.lugar)}</h3>
-      ${p.foto ? `<figure class="p-foto"><button type="button" id="ver-foto" aria-label="Ampliar la foto de ${esc(p.lugar)}">
+      ${p.foto ? `<figure class="p-foto"><button type="button" id="ver-foto" aria-label="${esc(t('ampliar', { l: p.lugar }))}">
         <img src="${foto(p.foto, 960)}" alt="${esc(p.lugar)}" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
         <figcaption>${creditoFoto(p.foto)}</figcaption></figure>` : ''}
       <blockquote class="p-cita">${esc(p.cita[1])}<cite>${esc(p.cita[0])}</cite></blockquote>
       <p class="p-texto">${esc(p.texto)}</p>
-      ${p.ayuda ? `<section class="p-ayuda"><small>Cómo te ayuda a ti</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p></section>` : ''}
-      <div class="p-rezar"><small>Para rezar</small><p>${esc(p.pregunta)}</p></div>
+      ${p.ayuda ? `<section class="p-ayuda"><small>${t('ayuda')}</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p></section>` : ''}
+      <div class="p-rezar"><small>${t('rezar')}</small><p>${esc(p.pregunta)}</p></div>
       <div class="p-acciones">
-        <a href="${biblia(p.biblia)}" target="_blank" rel="noopener">Leer en la Biblia ↗</a>
-        <a href="${wa}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-        ${p.web ? `<a href="${p.web}" target="_blank" rel="noopener">Ver más de este lugar ↗</a>` : ''}
+        <a href="${biblia(p.biblia)}" target="_blank" rel="noopener">${t('leer')}</a>
+        <a href="${wa}" target="_blank" rel="noopener">${t('compartir')}</a>
+        ${p.web ? `<a href="${p.web}" target="_blank" rel="noopener">${t('verMas')}</a>` : ''}
       </div>
       <div class="p-nav">
-        <button type="button" id="ant" ${parada === 0 ? 'disabled' : ''}>← Anterior</button>
-        ${ult ? `<button type="button" class="siguiente" id="otro">Otro camino</button>` : `<button type="button" class="siguiente" id="sig">Siguiente →</button>`}
+        <button type="button" id="ant" ${parada === 0 ? 'disabled' : ''}>${t('anterior')}</button>
+        ${ult ? `<button type="button" class="siguiente" id="otro">${t('otro')}</button>` : `<button type="button" class="siguiente" id="sig">${t('siguiente')}</button>`}
       </div>
-      ${ult ? `<div class="p-final"><p>Has llegado al final del camino de ${esc(c.nombre)}.</p>${c.web ? `<a href="${c.web}" target="_blank" rel="noopener">Recorrer el camino completo en «${esc(c.webNombre)}» ↗</a>` : ''}</div>` : ''}
+      ${ult ? `<div class="p-final"><p>${esc(t('final', { c: c.nombre }))}</p>${c.web ? `<a href="${c.web}" target="_blank" rel="noopener">${esc(t('completo', { w: c.webNombre }))}</a>` : ''}</div>` : ''}
     </article>`;
   $('#volver').addEventListener('click', cierra);
   $('#ver-foto')?.addEventListener('click', () => abreVisor(p));

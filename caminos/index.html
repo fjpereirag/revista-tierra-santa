@@ -18,26 +18,27 @@
 <header class="cm-cab">
   <a class="cm-marca" href="../" aria-label="Revista Tierra Santa">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg><span>Revista Tierra Santa</span></a>
-  <p class="cm-cab__titulo">Caminos hacia Dios</p>
-  <button class="cm-boton-vista" id="ver-todo" type="button">Ver todo el mapa</button>
+  <p class="cm-cab__titulo" data-t="titulo">Caminos hacia Dios</p>
+  <nav class="cm-idiomas" data-t-aria="idioma" aria-label="Idioma"><a href="?l=es" data-l="es" lang="es" translate="no">ES</a><a href="?l=en" data-l="en" lang="en" translate="no">EN</a><a href="?l=it" data-l="it" lang="it" translate="no">IT</a><a href="?l=pt" data-l="pt" lang="pt-BR" translate="no">PT</a></nav>
+  <button class="cm-boton-vista" id="ver-todo" type="button" data-t="verTodo">Ver todo el mapa</button>
 </header>
 
 <main class="cm">
-  <section class="cm-mapa" aria-label="Mapa de los caminos">
+  <section class="cm-mapa" aria-label="Mapa de los caminos" data-t-aria="mapa">
     <svg id="mapa" role="img" aria-labelledby="mapa-t" preserveAspectRatio="xMidYMid meet">
-      <title id="mapa-t">Mapa de Egipto, el Sinaí, Tierra Santa y Mesopotamia con los caminos de la Biblia</title>
+      <title id="mapa-t" data-t="mapaT">Mapa de Egipto, el Sinaí, Tierra Santa y Mesopotamia con los caminos de la Biblia</title>
     </svg>
     <div class="cm-intro" id="intro">
-      <p class="cm-intro__antes">Un atlas de la Biblia</p>
-      <h1 class="cm-intro__titulo">Caminos<br><em>hacia Dios</em></h1>
-      <p class="cm-intro__texto">Abrahán sale de Ur. Israel cruza el mar. Jonás huye y es encontrado. María dice sí, y Dios mismo se hace caminante. Sus apóstoles llevan la noticia hasta Roma y Compostela. Dieciocho caminos sobre el mapa, una misma certeza: <b>Dios siempre va delante</b>.</p>
-      <button class="cm-boton" id="empezar" type="button">Elegir un camino <span aria-hidden="true">→</span></button>
+      <p class="cm-intro__antes" data-t="antes">Un atlas de la Biblia</p>
+      <h1 class="cm-intro__titulo"><span data-t="h1a">Caminos</span><br><em data-t="h1b">hacia Dios</em></h1>
+      <p class="cm-intro__texto" data-t="intro">Abrahán sale de Ur. Israel cruza el mar. Jonás huye y es encontrado. María dice sí, y Dios mismo se hace caminante. Sus apóstoles llevan la noticia hasta Roma y Compostela. Dieciocho caminos sobre el mapa, una misma certeza: <b>Dios siempre va delante</b>.</p>
+      <button class="cm-boton" id="empezar" type="button"><span data-t="empezar">Elegir un camino</span> <span aria-hidden="true">→</span></button>
     </div>
-    <div class="cm-zoom" aria-label="Acercar y alejar">
-      <button type="button" id="mas" aria-label="Acercar">+</button>
-      <button type="button" id="menos" aria-label="Alejar">−</button>
+    <div class="cm-zoom" aria-label="Acercar y alejar" data-t-aria="zoom">
+      <button type="button" id="mas" aria-label="Acercar" data-t-aria="mas">+</button>
+      <button type="button" id="menos" aria-label="Alejar" data-t-aria="menos">−</button>
     </div>
-    <nav class="cm-tiempo" id="tiempo" aria-label="Los caminos en el tiempo"></nav>
+    <nav class="cm-tiempo" id="tiempo" aria-label="Los caminos en el tiempo" data-t-aria="tiempo"></nav>
   </section>
 
   <aside class="cm-panel" id="panel" tabindex="-1" aria-live="polite"></aside>
