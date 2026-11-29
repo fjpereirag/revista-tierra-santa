@@ -1,12 +1,14 @@
 // CAMINOS HACIA DIOS · el mapa, los caminos y las fichas de cada parada.
 import { CAMINOS, LUGARES, MONTES } from './datos.js';
 import { MAPA } from './mapa.js';
+import { creaRelieve } from './relieve.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (s) => document.querySelector(s);
 const svg = $('#mapa'), panel = $('#panel'), intro = $('#intro'), tiempo = $('#tiempo');
 const W = MAPA.w, H = MAPA.h;
-const P = ([lon, lat]) => [(lon - MAPA.lon0) * MAPA.c * MAPA.k, (MAPA.lat1 - lat) * MAPA.k];
+const YW = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;   // Mercator web
+const P = ([lon, lat]) => [((lon + 180) / 360 - MAPA.x0) * MAPA.s, (YW(lat) - MAPA.y0) * MAPA.s];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function el(tag, at = {}, padre) {
@@ -24,6 +26,11 @@ const ret = el('g', { class: 'm-reticula' }, svg);
 for (let lon = 26; lon <= 50; lon += 2) { const [x] = P([lon, 0]); el('path', { d: `M${x} ${ey0}V${ey1}` }, ret); }
 for (let lat = 24; lat <= 40; lat += 2) { const [, y] = P([30, lat]); el('path', { d: `M${ex0} ${y}H${ex1}` }, ret); }
 const tierra = el('path', { class: 'm-tierra', d: MAPA.tierra }, svg);
+const defs = el('defs', {}, svg), clip = el('clipPath', { id: 'clip-tierra' }, defs);
+el('path', { d: MAPA.tierra }, clip);
+const capaRelieve = el('g', { class: 'm-relieve', 'clip-path': 'url(#clip-tierra)' }, svg);
+let relieve = null;
+try { relieve = creaRelieve({ svg, capa: capaRelieve, MAPA }); } catch { /* sin relieve */ }
 const lagos = el('path', { class: 'm-lago', d: MAPA.lagos }, svg);
 const rios = el('path', { class: 'm-rio', d: MAPA.rios }, svg);
 const montes = MONTES.map((p) => { const [x, y] = P(p); const g = el('g', { class: 'm-monte', 'data-x': x, 'data-y': y }, svg); el('path', { d: 'M0 -7L6 3H-6Z' }, g); return g; });
@@ -126,6 +133,7 @@ let avance = null;
 /* grosores y tamaños de letra constantes en pantalla, sea cual sea el acercamiento */
 function redibuja() {
   const k = u();
+  relieve?.actualiza(vb, lado().cw);
   tierra.setAttribute('stroke-width', .8 * k); lagos.setAttribute('stroke-width', .6 * k); rios.setAttribute('stroke-width', 1.3 * k);
   ret.setAttribute('stroke-width', .7 * k);
   montes.forEach((g) => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`));
@@ -236,6 +244,8 @@ function pintaFicha() {
       <h3 class="p-ficha__lugar">${esc(p.lugar)}</h3>
       <blockquote class="p-cita">${esc(p.cita[1])}<cite>${esc(p.cita[0])}</cite></blockquote>
       <p class="p-texto">${esc(p.texto)}</p>
+      ${p.ayuda ? `<section class="p-ayuda"><small>Cómo te ayuda a ti</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p>
+        ${p.mas ? `<a href="${p.mas[0]}" target="_blank" rel="noopener">Profundizar en «${esc(p.mas[1])}» ↗</a>` : ''}</section>` : ''}
       <div class="p-rezar"><small>Para rezar</small><p>${esc(p.pregunta)}</p></div>
       <div class="p-acciones">
         <a href="${biblia(p.biblia)}" target="_blank" rel="noopener">Leer en la Biblia ↗</a>
