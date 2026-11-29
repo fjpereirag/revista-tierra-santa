@@ -125,6 +125,20 @@ a { color: inherit; }
 .p-ficha { border-top: 1px solid var(--linea); padding-top: 20px; }
 .p-ficha__num { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color); }
 .p-ficha__lugar { margin: 0 0 16px; font: 300 clamp(30px, 3vw, 40px)/1.08 var(--serif); }
+.p-foto { margin: 0 0 16px; }
+.p-foto button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--crema); cursor: zoom-in; aspect-ratio: 3 / 2; }
+.p-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--curva); }
+.p-foto button:hover img { transform: scale(1.03); }
+.p-foto button span { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(20, 33, 49, .6); color: #fff; font-size: 16px; }
+.p-foto figcaption, .cm-visor__pie { margin-top: 6px; font-size: 11px; line-height: 1.4; color: var(--oro); }
+.p-foto figcaption a, .cm-visor__pie a { color: inherit; }
+.cm-visor { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: rgba(12, 18, 26, .94); cursor: zoom-out; }
+.cm-visor[hidden] { display: none; }
+.cm-visor img { max-width: 100%; max-height: calc(100svh - 110px); object-fit: contain; border-radius: 6px; }
+.cm-visor__pie { color: #d8cbb6; text-align: center; max-width: 60em; }
+.cm-visor__pie b { display: block; font: 400 18px/1.3 var(--serif); color: #fff; margin-bottom: 2px; }
+.cm-visor__cerrar { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+body.con-visor { overflow: hidden; }
 .p-cita { margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; background: var(--crema); font: italic 300 19px/1.45 var(--serif); }
 .p-cita cite { display: block; margin-top: 6px; font: normal 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .p-texto { margin: 0 0 16px; font-size: 15.5px; }

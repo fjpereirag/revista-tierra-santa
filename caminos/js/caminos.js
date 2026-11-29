@@ -245,6 +245,25 @@ function avanza(hasta) {
 
 /* ================================================================ panel */
 const biblia = (ref) => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref.replace(/(\d+),(\d+)/g, '$1:$2'))}&version=BLP`;
+/* fotos de Wikimedia Commons (licencias libres): miniatura en la ficha y grande al pulsar */
+const foto = (f, ancho) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f[0])}?width=${ancho}`;
+const fichaFoto = (f) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f[0].replace(/ /g, '_'))}`;
+const licencia = (l) => l.replace(/^Public domain$/i, 'Dominio público');
+function creditoFoto(f) { return `Foto: ${esc(f[1])} · ${esc(licencia(f[2]))} · <a href="${fichaFoto(f)}" target="_blank" rel="noopener">Wikimedia Commons</a>`; }
+const visor = document.createElement('div');
+visor.className = 'cm-visor'; visor.hidden = true; visor.setAttribute('role', 'dialog'); visor.setAttribute('aria-modal', 'true');
+visor.innerHTML = '<button type="button" class="cm-visor__cerrar" aria-label="Cerrar">×</button><img alt=""><p class="cm-visor__pie"></p>';
+document.body.append(visor);
+let volverA = null;
+function abreVisor(p) {
+  const img = visor.querySelector('img');
+  img.src = foto(p.foto, 1920); img.alt = p.lugar;
+  visor.querySelector('.cm-visor__pie').innerHTML = `<b>${esc(p.lugar)}</b> ${creditoFoto(p.foto)}`;
+  volverA = document.activeElement; visor.hidden = false; document.body.classList.add('con-visor');
+  visor.querySelector('.cm-visor__cerrar').focus();
+}
+function cierraVisor() { visor.hidden = true; document.body.classList.remove('con-visor'); visor.querySelector('img').removeAttribute('src'); volverA?.focus?.(); }
+visor.addEventListener('click', (e) => { if (!e.target.closest('a')) cierraVisor(); });
 const enlace = (c, i) => `${location.href.split('#')[0]}#${c.id}/${i + 1}`;
 
 function pintaLista() {
@@ -285,6 +304,9 @@ function pintaFicha() {
     <article class="p-ficha">
       <p class="p-ficha__num">Parada ${parada + 1} de ${c.paradas.length}</p>
       <h3 class="p-ficha__lugar">${esc(p.lugar)}</h3>
+      ${p.foto ? `<figure class="p-foto"><button type="button" id="ver-foto" aria-label="Ampliar la foto de ${esc(p.lugar)}">
+        <img src="${foto(p.foto, 960)}" alt="${esc(p.lugar)}" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button>
+        <figcaption>${creditoFoto(p.foto)}</figcaption></figure>` : ''}
       <blockquote class="p-cita">${esc(p.cita[1])}<cite>${esc(p.cita[0])}</cite></blockquote>
       <p class="p-texto">${esc(p.texto)}</p>
       ${p.ayuda ? `<section class="p-ayuda"><small>Cómo te ayuda a ti</small><h4>${esc(p.ayuda[0])}</h4><p>${esc(p.ayuda[1])}</p></section>` : ''}
@@ -301,6 +323,9 @@ function pintaFicha() {
       ${ult ? `<div class="p-final"><p>Has llegado al final del camino de ${esc(c.nombre)}.</p>${c.web ? `<a href="${c.web}" target="_blank" rel="noopener">Recorrer el camino completo en «${esc(c.webNombre)}» ↗</a>` : ''}</div>` : ''}
     </article>`;
   $('#volver').addEventListener('click', cierra);
+  $('#ver-foto')?.addEventListener('click', () => abreVisor(p));
+  const im = panel.querySelector('.p-foto img');   // si una foto no carga, se quita sin dejar hueco
+  im?.addEventListener('error', () => im.closest('.p-foto').remove());
   panel.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.i)));
   $('#ant').addEventListener('click', () => ir(parada - 1));
   $('#sig')?.addEventListener('click', () => ir(parada + 1));
@@ -368,6 +393,7 @@ function cierra() {
 }
 $('#empezar').addEventListener('click', () => { escondeIntro(); panel.focus(); if (matchMedia('(max-width: 860px)').matches) panel.scrollIntoView({ behavior: 'smooth' }); });
 addEventListener('keydown', (e) => {
+  if (!visor.hidden) { if (e.key === 'Escape') cierraVisor(); return; }
   if (!actual || /input|textarea/i.test(document.activeElement?.tagName || '')) return;
   if (e.key === 'ArrowRight') ir(parada + 1);
   if (e.key === 'ArrowLeft') ir(parada - 1);
