@@ -1,0 +1,54 @@
+/* SANTOS LUGARES · lo propio de esta sección (el resto viene de caminos.css) */
+.sl { --color: #7a5a2f; }
+
+/* ---------- alfileres de los lugares */
+.sl-pin { cursor: pointer; transition: opacity .3s; }
+.sl-pin circle { fill: #7a5a2f; stroke: #fff; transition: fill .2s; }
+.sl-pin text { fill: #fff; font-family: var(--sans); font-weight: 700; text-anchor: middle; pointer-events: none; }
+.sl-pin:hover circle, .sl-pin:focus-visible circle { fill: var(--tinta); }
+.sl-pin.es-activo circle { fill: var(--cruz); }
+.sl-pin.es-apagado { opacity: .25; }
+.sl-pin:focus { outline: none; }
+
+/* ---------- lista de santuarios */
+.p-grupo h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; font: 400 21px/1.2 var(--serif); }
+.p-grupo h3 small { font: 600 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--oro); white-space: nowrap; }
+.sl-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sl-tarjeta { width: 100%; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; text-align: left; padding: 6px; border: 1px solid var(--linea); border-radius: 12px; background: #fff; transition: border-color .2s, transform .3s var(--curva); }
+.sl-tarjeta:hover { border-color: var(--tinta); transform: translateX(2px); }
+.sl-tarjeta img { width: 96px; height: 60px; object-fit: cover; border-radius: 8px; background: var(--crema); display: block; }
+.sl-tarjeta b { display: block; font: 500 16px/1.25 var(--serif); }
+.sl-tarjeta small { display: block; margin-top: 2px; font-size: 12px; color: var(--pizarra); opacity: .8; }
+.sl-aviso { margin: 26px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--pizarra); opacity: .75; }
+
+/* ---------- ficha */
+.sl-ficha h4 { margin: 22px 0 6px; font: 700 10.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--color); }
+.sl-ficha .p-texto { margin: 0 0 6px; }
+.sl-video { margin: 14px 0 4px; }
+.sl-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: var(--tinta); }
+.sl-video figcaption { margin-top: 6px; font-size: 11px; line-height: 1.45; color: var(--pizarra); opacity: .75; }
+
+/* hace un siglo: deslizar entre la foto de la revista y la de hoy */
+.sl-siglo { margin: 26px 0 18px; padding: 16px; border-radius: 14px; background: var(--crema); }
+.sl-siglo h4 { margin-top: 0; }
+.sl-comp { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #ddd; margin: 10px 0 12px; }
+.sl-comp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.sl-antes img { filter: sepia(.35) contrast(1.05); }
+.sl-comp::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--corte); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0, 0, 0, .35); pointer-events: none; }
+.sl-comp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.sl-et { position: absolute; top: 8px; padding: 3px 8px; border-radius: 99px; background: rgba(20, 33, 49, .72); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; pointer-events: none; }
+.sl-et.e1 { left: 8px; } .sl-et.e2 { right: 8px; }
+.sl-siglo blockquote { margin: 0 0 10px; font: italic 300 17px/1.45 var(--serif); }
+.sl-siglo cite { display: block; margin-top: 4px; font: 600 11px/1.4 var(--sans); font-style: normal; color: var(--oro); }
+.sl-siglo p { margin: 0 0 8px; font-size: 14px; }
+.sl-siglo small, .sl-revista small { font-size: 11px; color: var(--pizarra); opacity: .8; }
+
+/* en la revista: portadas */
+.sl-revista { margin: 6px 0 20px; }
+.sl-portadas { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin: 10px 0 8px; }
+.sl-portadas a { text-decoration: none; text-align: center; font-size: 11px; font-weight: 600; color: var(--pizarra); }
+.sl-portadas img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--crema); box-shadow: 0 2px 8px rgba(20, 33, 49, .18); margin-bottom: 4px; transition: transform .3s var(--curva); }
+.sl-portadas a:hover img { transform: translateY(-3px); }
+.sl-portadas a.sin-portada img { visibility: hidden; }
+.sl-portadas a.sin-portada::before { content: ''; }
