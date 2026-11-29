@@ -1,13 +1,22 @@
 // CAMINOS HACIA DIOS · contenido de cada camino y de cada parada.
 // Para añadir un camino nuevo basta con copiar uno de estos bloques.
-//   lugar: [longitud, latitud] · paso: puntos sin parada para que el trazo siga el terreno
+//   grupo: uno de los GRUPOS · lugar: [longitud, latitud] · paso: puntos sin parada para que el trazo siga el terreno
 //   cita: [referencia, frase] · biblia: pasaje para el enlace «Leer en la Biblia»
 //   web: enlace a la web completa de ese camino (si existe)
 //   ayuda: [título, texto] · «Cómo te ayuda a ti», en el tono de «El paso»
 
+// los caminos se presentan agrupados, en este orden
+export const GRUPOS = [
+  { id: 'patriarcas', corto: 'Patriarcas', nombre: 'Los patriarcas', frase: 'Dios llama a una familia' },
+  { id: 'israel', corto: 'Israel', nombre: 'El pueblo de Israel', frase: 'De la esclavitud a la tierra prometida' },
+  { id: 'profetas', corto: 'Profetas', nombre: 'Los profetas', frase: 'Dios no abandona a su pueblo' },
+  { id: 'jesus', corto: 'Jesús y María', nombre: 'Jesús y María', frase: 'Dios mismo se hace caminante' },
+  { id: 'apostoles', corto: 'Apóstoles', nombre: 'Los apóstoles', frase: 'Hasta los confines de la tierra' },
+];
+
 export const CAMINOS = [
   {
-    id: 'abrahan', nombre: 'Abrahán', subtitulo: 'Salir sin saber adónde', epoca: 'Hacia 1800 a. C.', orden: -1800,
+    id: 'abrahan', grupo: 'patriarcas', nombre: 'Abrahán', subtitulo: 'Salir sin saber adónde', epoca: 'Hacia 1800 a. C.', orden: -1800,
     color: '#a0742f', web: 'https://fjpereirag.github.io/tras-abrahan/', webNombre: 'Tras las huellas de Abrahán',
     resumen: 'Dios llama a un hombre ya mayor a dejar su tierra y su casa. Abrahán se pone en camino solo con una promesa. Así empieza la historia de la fe.',
     paradas: [
@@ -42,7 +51,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'jacob', nombre: 'Jacob', subtitulo: 'Luchar con Dios y ser bendecido', epoca: 'Hacia 1750 a. C.', orden: -1750,
+    id: 'jacob', grupo: 'patriarcas', nombre: 'Jacob', subtitulo: 'Luchar con Dios y ser bendecido', epoca: 'Hacia 1750 a. C.', orden: -1750,
     color: '#6d4c7d', web: '', webNombre: '',
     resumen: 'El nieto de Abrahán huye de casa tras engañar a su hermano. En el camino Dios le sale al encuentro: en un sueño, en años de trabajo duro, en una lucha de noche. Jacob, el tramposo, se convierte en Israel.',
     paradas: [
@@ -73,7 +82,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'jose', nombre: 'José', subtitulo: 'Dios escribe derecho con renglones torcidos', epoca: 'Hacia 1700 a. C.', orden: -1700,
+    id: 'jose', grupo: 'patriarcas', nombre: 'José', subtitulo: 'Dios escribe derecho con renglones torcidos', epoca: 'Hacia 1700 a. C.', orden: -1700,
     color: '#5b7f3a', web: '', webNombre: '',
     resumen: 'El hijo preferido de Jacob es vendido por sus hermanos como esclavo. En Egipto pasa por la cárcel y llega a gobernar el país. Al final, en vez de vengarse, perdona: Dios lo había convertido todo en bien.',
     paradas: [
@@ -100,7 +109,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'exodo', nombre: 'El Éxodo', subtitulo: 'De la esclavitud a la libertad', epoca: 'Hacia 1250 a. C.', orden: -1250,
+    id: 'exodo', grupo: 'israel', nombre: 'El Éxodo', subtitulo: 'De la esclavitud a la libertad', epoca: 'Hacia 1250 a. C.', orden: -1250,
     color: '#b3302b', web: 'https://fjpereirag.github.io/el-paso/', webNombre: 'El paso: de Egipto a la Tierra Prometida',
     resumen: 'Dios escucha el grito de un pueblo esclavo y lo saca de Egipto. Cuarenta años de desierto para aprender a fiarse de Él, hasta entrar en la tierra prometida.',
     paradas: [
@@ -143,7 +152,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'rut', nombre: 'Rut', subtitulo: 'Tu pueblo será mi pueblo', epoca: 'Hacia 1100 a. C.', orden: -1100,
+    id: 'rut', grupo: 'israel', nombre: 'Rut', subtitulo: 'Tu pueblo será mi pueblo', epoca: 'Hacia 1100 a. C.', orden: -1100,
     color: '#b0587a', web: '', webNombre: '',
     resumen: 'Una extranjera viuda decide no abandonar a su suegra. Por su fidelidad llega a Belén, a la casa de Booz y a la familia de David. De ella nacerá, siglos después, el Mesías.',
     paradas: [
@@ -162,7 +171,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'elias', nombre: 'Elías', subtitulo: 'El susurro de una brisa suave', epoca: 'Siglo IX a. C.', orden: -860,
+    id: 'elias', grupo: 'profetas', nombre: 'Elías', subtitulo: 'El susurro de una brisa suave', epoca: 'Siglo IX a. C.', orden: -860,
     color: '#c8742a', web: '', webNombre: '',
     resumen: 'El profeta de fuego, cansado y perseguido, camina cuarenta días hasta el Horeb. Allí aprende que Dios no está en el huracán ni en el terremoto, sino en el silencio.',
     paradas: [
@@ -197,7 +206,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'jonas', nombre: 'Jonás', subtitulo: 'Huir de Dios y ser encontrado', epoca: 'Siglo VIII a. C.', orden: -770,
+    id: 'jonas', grupo: 'profetas', nombre: 'Jonás', subtitulo: 'Huir de Dios y ser encontrado', epoca: 'Siglo VIII a. C.', orden: -770,
     color: '#3a7ca5', web: '', webNombre: '',
     resumen: 'Dios envía a Jonás a Nínive, la capital del enemigo, y él huye en dirección contraria. Pero ni el mar ni el vientre de un pez lo separan de Dios, que quiere salvar incluso a los que Jonás desprecia.',
     paradas: [
@@ -220,7 +229,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'destierro', nombre: 'Destierro y vuelta', subtitulo: 'Perderlo todo y volver', epoca: '587 – 538 a. C.', orden: -587,
+    id: 'destierro', grupo: 'profetas', nombre: 'Destierro y vuelta', subtitulo: 'Perderlo todo y volver', epoca: '587 – 538 a. C.', orden: -587,
     color: '#59608f', web: 'https://fjpereirag.github.io/el-destierro/', webNombre: 'El destierro y la vuelta',
     resumen: 'Jerusalén cae y el pueblo es llevado a Babilonia. Sin templo, sin rey y sin tierra, descubre que Dios sigue con ellos. Y un día suena la orden de volver.',
     paradas: [
@@ -251,7 +260,42 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'magos', nombre: 'Los Magos', subtitulo: 'Seguir una estrella', epoca: 'Hacia el año 6 a. C.', orden: -6,
+    id: 'maria', grupo: 'jesus', nombre: 'María', subtitulo: 'Hágase en mí según tu palabra', epoca: 'Siglo I', orden: -7,
+    color: '#5b8fc7', web: 'https://fjpereirag.github.io/maria-de-nazaret/', webNombre: 'María de Nazaret',
+    resumen: 'Una joven de Nazaret dice sí a Dios, y su vida se convierte en un camino junto a su Hijo: de Belén a Egipto, de Caná al Calvario. María guarda todo en su corazón y acompaña a la Iglesia naciente. Es la primera creyente y la madre de todos los caminantes.',
+    paradas: [
+      { lugar: 'Nazaret · La Anunciación', p: [35.297, 32.702], cita: ['Lc 1,38', '«He aquí la esclava del Señor; hágase en mí según tu palabra».'], biblia: 'Lucas 1,26-38',
+        texto: 'En una aldea sin importancia, el ángel Gabriel saluda a una muchacha: «Alégrate, llena de gracia». María se turba, pregunta y, al final, se fía. Su sí abre la puerta a Dios en nuestra historia.',
+        pregunta: '¿Qué me impide decirle «sí» a Dios hoy?',
+        ayuda: ['Dios cuenta con tu sí', 'Dios no se impone: pide permiso. Como a María, te pide un sí en lo sencillo de tu vida. No hace falta entenderlo todo; basta fiarse. Tu sí, por pequeño que parezca, deja entrar a Dios en el mundo.'] },
+      { lugar: 'Ain Karim · La Visitación', p: [35.16, 31.768], paso: [[35.35, 32.3], [35.28, 31.95]], cita: ['Lc 1,46-47', '«Proclama mi alma la grandeza del Señor, se alegra mi espíritu en Dios, mi salvador».'], biblia: 'Lucas 1,39-56',
+        texto: 'Recién recibido el anuncio, María no se queda pensando en sí misma: sale deprisa a la montaña para ayudar a su prima Isabel, anciana y embarazada. Al oír su saludo, el niño salta en el vientre de Isabel. María canta el Magníficat.',
+        pregunta: '¿A quién puedo visitar y ayudar esta semana?',
+        ayuda: ['La fe se pone en camino', 'La primera reacción de María ante Dios es salir a servir. Quien lleva a Jesús dentro no se encierra: va al encuentro de quien lo necesita. Y en ese encuentro brotan la alegría y la alabanza.'] },
+      { lugar: 'Belén', p: [35.2, 31.705], cita: ['Lc 2,19', '«María, por su parte, conservaba todas estas cosas, meditándolas en su corazón».'], biblia: 'Lucas 2,1-20',
+        texto: 'Por un censo, María y José viajan desde Nazaret. No hay sitio en la posada, y María da a luz en un establo. Llegan unos pastores y cuentan lo que han oído a los ángeles. María lo guarda todo en el corazón.',
+        pregunta: '¿Guardo en el corazón lo que Dios hace en mi vida?',
+        ayuda: ['Guardar en el corazón', 'María no lo entiende todo, pero no lo deja pasar: lo guarda y lo medita. Rezar es eso, dar vueltas en el corazón a lo que Dios va haciendo. Así, poco a poco, se descubre su sentido.'] },
+      { lugar: 'Egipto', p: [31.25, 30.05], paso: [[34.55, 31.45], [33.0, 31.0]], cita: ['Mt 2,14', '«José se levantó, tomó al niño y a su madre, de noche, y se fue a Egipto».'], biblia: 'Mateo 2,13-23',
+        texto: 'Herodes busca al niño para matarlo. La familia huye de noche y vive como refugiada en tierra extranjera. Cuando Herodes muere, vuelven y se establecen en Nazaret.',
+        pregunta: '¿Cómo vivo los imprevistos que me sacan de mis planes?',
+        ayuda: ['Madre de los que huyen', 'María conoció el miedo, la huida y la vida de emigrante. Por eso entiende a quien pasa por ahí. Puedes confiarle tus inseguridades: Ella sabe lo que es empezar de nuevo lejos de casa.'] },
+      { lugar: 'Caná', p: [35.34, 32.75], paso: [[33.0, 31.0], [34.55, 31.45], [35.0, 32.3]], cita: ['Jn 2,5', '«Haced lo que él os diga».'], biblia: 'Juan 2,1-11',
+        texto: 'Treinta años después, en una boda, se acaba el vino. María se da cuenta antes que nadie y se lo dice a Jesús. A los sirvientes solo les dice una cosa: «Haced lo que él os diga». Es el primer signo de Jesús.',
+        pregunta: '¿Le cuento a María lo que «falta» en mi casa?',
+        ayuda: ['Ella se da cuenta', 'María está atenta a lo que les falta a los demás, incluso antes que ellos. Y no lo resuelve por su cuenta: lleva el problema a su Hijo y nos lleva a obedecerle. Esa es toda su misión: acercarnos a Jesús.'] },
+      { lugar: 'Jerusalén · Al pie de la cruz', p: [35.23, 31.778], cita: ['Jn 19,25', '«Junto a la cruz de Jesús estaba su madre».'], biblia: 'Juan 19,25-27',
+        texto: 'María acompaña a su Hijo hasta el final. Está de pie junto a la cruz, como le había anunciado el anciano Simeón: «una espada te traspasará el alma». Jesús, antes de morir, se la entrega al discípulo amado como madre.',
+        pregunta: '¿Me quedo junto a los que sufren, aunque no pueda hacer nada?',
+        ayuda: ['Estar', 'María no puede evitar la cruz, pero no se va. A veces lo único que puedes hacer es estar, y eso es mucho. Desde la cruz, Jesús te la da a ti como madre: no tienes que atravesar tus calvarios solo.'] },
+      { lugar: 'Éfeso · Madre de la Iglesia', p: [27.34, 37.94], paso: [[34.6, 32.3], [32.0, 34.2], [29.0, 36.2], [27.6, 37.4]], cita: ['Hch 1,14', '«Perseveraban unánimes en la oración… con María, la madre de Jesús».'], biblia: 'Hechos 1,12-14; 2,1-4',
+        texto: 'Tras la Ascensión, María reza con los apóstoles en el Cenáculo y recibe con ellos el Espíritu en Pentecostés. Según la tradición, vivió después junto a Juan, y muchos peregrinos visitan en Éfeso la llamada «Casa de la Virgen». La Iglesia celebra que fue llevada al cielo en cuerpo y alma.',
+        pregunta: '¿Rezo con María en el corazón de la Iglesia?',
+        ayuda: ['Madre de la Iglesia', 'María no se queda en el Calvario: está en el centro de la comunidad que reza y espera el Espíritu. Sigue haciendo lo mismo hoy: acompaña a la Iglesia y a cada uno de sus hijos hasta llegar a casa, donde Ella ya está.'] },
+    ],
+  },
+  {
+    id: 'magos', grupo: 'jesus', nombre: 'Los Magos', subtitulo: 'Seguir una estrella', epoca: 'Hacia el año 6 a. C.', orden: -6,
     color: '#c49a2c', web: '', webNombre: '',
     resumen: 'Unos sabios de Oriente ven salir una estrella y se ponen en camino. Buscan al rey de los judíos y lo encuentran en una casa pobre de Belén. Vuelven a su tierra por otro camino.',
     paradas: [
@@ -274,7 +318,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'jesus', nombre: 'Jesús', subtitulo: 'Dios sale a nuestro encuentro', epoca: 'Siglo I', orden: 0,
+    id: 'jesus', grupo: 'jesus', nombre: 'Jesús', subtitulo: 'Dios sale a nuestro encuentro', epoca: 'Siglo I', orden: 0,
     color: '#1f6b66', web: 'https://fjpereirag.github.io/peregrinar-por-dentro/', webNombre: 'Peregrinar por dentro',
     resumen: 'Todos los caminos desembocan aquí: Dios mismo se hace caminante. Desde Nazaret hasta Emaús, Jesús recorre su tierra y sale al encuentro de cada uno.',
     paradas: [
@@ -325,7 +369,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'iglesia', nombre: 'La Iglesia naciente', subtitulo: 'Hasta los confines de la tierra', epoca: 'Años 30 – 45', orden: 33,
+    id: 'iglesia', grupo: 'apostoles', nombre: 'La Iglesia naciente', subtitulo: 'Hasta los confines de la tierra', epoca: 'Años 30 – 45', orden: 33,
     color: '#8c2f5a', web: '', webNombre: '',
     resumen: 'Tras la Pascua, el Espíritu empuja a los discípulos fuera de Jerusalén. Samaria, Gaza, Damasco, Jope, Cesarea, Antioquía: la Buena Noticia sale al encuentro de todos los pueblos.',
     paradas: [
@@ -360,7 +404,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'pedro', nombre: 'Pedro', subtitulo: 'La roca que se dejó levantar', epoca: 'Años 28 – 64', orden: 34,
+    id: 'pedro', grupo: 'apostoles', nombre: 'Pedro', subtitulo: 'La roca que se dejó levantar', epoca: 'Años 28 – 64', orden: 34,
     color: '#1d4e89', web: '', webNombre: '',
     resumen: 'Un pescador impulsivo de Galilea, llamado por Jesús a ser roca de su Iglesia. Lo niega tres veces y es perdonado tres veces. Su camino termina en Roma, dando la vida por el Señor al que había negado.',
     paradas: [
@@ -391,7 +435,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'andres', nombre: 'Andrés', subtitulo: 'El que lleva a otros a Jesús', epoca: 'Siglo I', orden: 35,
+    id: 'andres', grupo: 'apostoles', nombre: 'Andrés', subtitulo: 'El que lleva a otros a Jesús', epoca: 'Siglo I', orden: 35,
     color: '#8f8a3a', web: '', webNombre: '',
     resumen: 'El primero en seguir a Jesús y el que le llevó a su hermano Pedro. Andrés aparece siempre presentando a alguien al Señor. Según la tradición anunció el Evangelio en Grecia y murió en Patras, en una cruz en forma de aspa.',
     paradas: [
@@ -418,7 +462,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'santiago', nombre: 'Santiago', subtitulo: 'El apóstol peregrino', epoca: 'Años 28 – 44', orden: 36,
+    id: 'santiago', grupo: 'apostoles', nombre: 'Santiago', subtitulo: 'El apóstol peregrino', epoca: 'Años 28 – 44', orden: 36,
     color: '#5a3d2b', web: '', webNombre: '',
     resumen: 'Hijo de Zebedeo y hermano de Juan, uno de los tres más cercanos a Jesús. Fue el primer apóstol mártir. Según la tradición predicó en Hispania, y sus restos descansan en Compostela, meta de peregrinos desde hace más de mil años.',
     paradas: [
@@ -445,7 +489,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'pablo', nombre: 'Pablo, apóstol de las gentes', subtitulo: 'Todo lo puedo en Aquel que me conforta', epoca: 'Años 46 – 58', orden: 47,
+    id: 'pablo', grupo: 'apostoles', nombre: 'Pablo, apóstol de las gentes', subtitulo: 'Todo lo puedo en Aquel que me conforta', epoca: 'Años 46 – 58', orden: 47,
     color: '#2e8b57', web: '', webNombre: '',
     resumen: 'El perseguidor convertido recorre a pie y en barco miles de kilómetros para anunciar a Cristo a judíos y paganos. Funda comunidades, las cuida con sus cartas y sufre por ellas. Nada le separa del amor de Cristo.',
     paradas: [
@@ -492,7 +536,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'pablo-roma', nombre: 'Pablo hacia Roma', subtitulo: 'Encadenado, pero la Palabra no', epoca: 'Años 58 – 61', orden: 58,
+    id: 'pablo-roma', grupo: 'apostoles', nombre: 'Pablo hacia Roma', subtitulo: 'Encadenado, pero la Palabra no', epoca: 'Años 58 – 61', orden: 58,
     color: '#3c3c3c', web: '', webNombre: '',
     resumen: 'Detenido en Jerusalén, Pablo apela al César y es llevado preso a Roma. Una travesía larga, una tempestad y un naufragio. Llega encadenado a la capital del mundo, y allí sigue anunciando a Cristo con toda libertad.',
     paradas: [
@@ -519,7 +563,7 @@ export const CAMINOS = [
     ],
   },
   {
-    id: 'juan', nombre: 'Juan, el discípulo amado', subtitulo: 'Permanecer en su amor', epoca: 'Años 28 – 100', orden: 90,
+    id: 'juan', grupo: 'apostoles', nombre: 'Juan, el discípulo amado', subtitulo: 'Permanecer en su amor', epoca: 'Años 28 – 100', orden: 90,
     color: '#4c6fbf', web: '', webNombre: '',
     resumen: 'El más joven de los apóstoles, el que se recostó en el pecho de Jesús y estuvo al pie de la cruz. Cuidó de María y, desterrado en Patmos, contempló la victoria del Cordero. Su mensaje cabe en tres palabras: Dios es amor.',
     paradas: [

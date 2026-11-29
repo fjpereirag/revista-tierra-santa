@@ -1,5 +1,5 @@
 // CAMINOS HACIA DIOS · el mapa, los caminos y las fichas de cada parada.
-import { CAMINOS, LUGARES, MONTES } from './datos.js';
+import { CAMINOS, GRUPOS, LUGARES, MONTES } from './datos.js';
 import { MAPA } from './mapa.js';
 import { creaRelieve } from './relieve.js';
 
@@ -52,6 +52,11 @@ for (const c of CAMINOS) {
   const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
   c._caja = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
+
+/* los caminos agrupados (patriarcas, Israel, profetas, Jesús y María, apóstoles) y por orden en el tiempo dentro de cada grupo */
+const ORDENADOS = GRUPOS.flatMap((g) => CAMINOS.filter((c) => c.grupo === g.id).sort((a, b) => a.orden - b.orden));
+let grupoVisto = null;   // en la vista general se puede mirar un solo grupo
+const cajaDe = (lista) => [Math.min(...lista.map((c) => c._caja[0])), Math.min(...lista.map((c) => c._caja[1])), Math.max(...lista.map((c) => c._caja[2])), Math.max(...lista.map((c) => c._caja[3]))];
 
 /* ================================================================ vista: acercar, alejar, arrastrar */
 let vb = { x: 0, y: 0, w: W, h: H }, animando = null;
@@ -197,6 +202,7 @@ function pintaParadas() {
   gParadas.replaceChildren(); gNombres.replaceChildren(); gAvance.replaceChildren(); avance = null;
   if (!actual) {   // vista general: un punto pequeño por parada y el nombre de cada camino
     for (const c of CAMINOS) {
+      if (grupoVisto && c.grupo !== grupoVisto) continue;
       c.paradas.forEach((p, i) => {
         const [x, y] = P(p.p), g = el('g', { class: 'm-parada' }, gParadas);
         el('circle', { cx: x, cy: y, fill: c.color }, g);
@@ -243,11 +249,28 @@ const enlace = (c, i) => `${location.href.split('#')[0]}#${c.id}/${i + 1}`;
 
 function pintaLista() {
   const cuantos = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince', 'Dieciséis', 'Diecisiete', 'Dieciocho', 'Diecinueve', 'Veinte'][CAMINOS.length] || CAMINOS.length;
+  const tarjeta = (c) => `<li><button class="p-camino" type="button" data-c="${c.id}" style="--c:${c.color}">
+      <i></i><b>${esc(c.nombre)}</b><small>${esc(c.epoca)}<br>${c.paradas.length} paradas</small><span>${esc(c.subtitulo)}</span></button></li>`;
+  const grupos = GRUPOS.filter((g) => !grupoVisto || g.id === grupoVisto);
   panel.innerHTML = `<p class="p-antes">${cuantos} caminos</p><h2 class="p-titulo">Elige un camino</h2>
     <p class="p-intro">Cada camino es una manera de buscar a Dios, o de dejarse encontrar por Él. Toca uno para recorrerlo parada a parada.</p>
-    <ul class="p-lista">${CAMINOS.map((c) => `<li><button class="p-camino" type="button" data-c="${c.id}" style="--c:${c.color}">
-      <i></i><b>${esc(c.nombre)}</b><small>${esc(c.epoca)}<br>${c.paradas.length} paradas</small><span>${esc(c.subtitulo)}</span></button></li>`).join('')}</ul>`;
+    <div class="p-grupos" role="group" aria-label="Ver solo un grupo">
+      <button type="button" data-g="" aria-pressed="${!grupoVisto}">Todos</button>
+      ${GRUPOS.map((g) => `<button type="button" data-g="${g.id}" aria-pressed="${grupoVisto === g.id}">${esc(g.corto)}</button>`).join('')}
+    </div>
+    ${grupos.map((g) => `<section class="p-grupo"><h3>${esc(g.nombre)}<small>${esc(g.frase)}</small></h3>
+      <ul class="p-lista">${ORDENADOS.filter((c) => c.grupo === g.id).map(tarjeta).join('')}</ul></section>`).join('')}`;
   panel.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => abre(CAMINOS.find((c) => c.id === b.dataset.c), 0)));
+  panel.querySelectorAll('[data-g]').forEach((b) => b.addEventListener('click', () => verGrupo(b.dataset.g || null)));
+}
+/* mirar un solo grupo: en el mapa se apagan los demás caminos y se encuadran los suyos */
+function verGrupo(id) {
+  grupoVisto = id; escondeIntro();
+  pintaLista(); marcaRutas(); pintaParadas(); redibuja();
+  if (id) encuadra(cajaDe(CAMINOS.filter((c) => c.grupo === id)), 80); else todo();
+  const primero = ORDENADOS.find((c) => !id || c.grupo === id);   // la barra de abajo salta al grupo
+  const bt = tiempo.querySelector(`[data-c="${primero.id}"]`);
+  if (bt) tiempo.scrollTo({ left: Math.max(0, bt.offsetLeft - 150), behavior: quieto ? 'auto' : 'smooth' });
 }
 
 function pintaFicha() {
@@ -285,16 +308,18 @@ function pintaFicha() {
 }
 
 function pintaTiempo() {
-  const orden = [...CAMINOS].sort((a, b) => a.orden - b.orden);
-  tiempo.innerHTML = orden.map((c, i) => `${i ? '<span class="flecha" aria-hidden="true">→</span>' : ''}<button type="button" data-c="${c.id}" style="--c:${c.color}"
-    aria-pressed="${actual === c}"><i></i>${esc(c.nombre)} <small>${esc(c.epoca)}</small></button>`).join('');
+  tiempo.innerHTML = ORDENADOS.map((c, i) => {
+    const g = GRUPOS.find((x) => x.id === c.grupo), nuevo = !i || ORDENADOS[i - 1].grupo !== c.grupo;
+    return `${nuevo ? `<span class="t-grupo">${esc(g.nombre)}</span>` : '<span class="flecha" aria-hidden="true">→</span>'}<button type="button" data-c="${c.id}" style="--c:${c.color}"
+    aria-pressed="${actual === c}"><i></i>${esc(c.nombre)} <small>${esc(c.epoca)}</small></button>`;
+  }).join('');
   tiempo.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => abre(CAMINOS.find((c) => c.id === b.dataset.c), 0)));
   tiempo.querySelector('[aria-pressed="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
 }
 
 /* ================================================================ acciones */
 function escondeIntro() { intro.classList.add('es-fuera'); }
-function marcaRutas() { for (const c of CAMINOS) c._ruta.setAttribute('class', 'm-ruta ' + (!actual ? 'tenue' : actual === c ? 'tenue' : 'apagada')); }
+function marcaRutas() { for (const c of CAMINOS) c._ruta.setAttribute('class', 'm-ruta ' + (actual ? (actual === c ? 'tenue' : 'apagada') : (grupoVisto && c.grupo !== grupoVisto ? 'apagada' : 'tenue'))); }
 
 function abre(c, i) {
   escondeIntro();
@@ -337,7 +362,8 @@ function acercaParada() {
 function cierra() {
   actual = null; parada = 0; recorrido = 0; cancelAnimationFrame(anVia);
   viajero.setAttribute('cx', -1e5); halo.setAttribute('cx', -1e5);
-  marcaRutas(); pintaParadas(); pintaLista(); pintaTiempo(); todo();
+  marcaRutas(); pintaParadas(); pintaLista(); pintaTiempo();
+  if (grupoVisto) encuadra(cajaDe(CAMINOS.filter((c) => c.grupo === grupoVisto)), 80); else todo();
   history.replaceState(null, '', location.pathname + location.search);
 }
 $('#empezar').addEventListener('click', () => { escondeIntro(); panel.focus(); if (matchMedia('(max-width: 860px)').matches) panel.scrollIntoView({ behavior: 'smooth' }); });
