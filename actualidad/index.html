@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actualidad · Revista Tierra Santa</title>
+<meta name="description" content="Noticias de Tierra Santa y de la Custodia franciscana, de la Revista Tierra Santa.">
+<meta name="theme-color" content="#faf9f1">
+<link rel="icon" href="../img/marca/cruz.png">
+<link rel="stylesheet" href="../css/fuentes.css">
+<link rel="stylesheet" href="actualidad.css">
+</head>
+<body>
+<a class="ac-saltar" href="#contenido" data-t="saltar">Ir al contenido</a>
+
+<header class="ac-cab">
+  <a class="ac-logo" href="../" data-portada><img src="../img/marca/logo.png" alt="Revista Tierra Santa" width="220" height="70"></a>
+  <nav class="ac-idiomas" aria-label="Idioma" data-t-aria="idioma"><a href="?l=es" data-l="es" lang="es" translate="no">ES</a><a href="?l=en" data-l="en" lang="en" translate="no">EN</a><a href="?l=it" data-l="it" lang="it" translate="no">IT</a><a href="?l=pt" data-l="pt" lang="pt-BR" translate="no">PT</a></nav>
+  <a class="ac-portada" href="../" data-portada data-t="portada">← Portada</a>
+</header>
+
+<main id="contenido">
+  <section class="ac-lista" id="lista">
+    <div class="ac-intro">
+      <p class="ac-rotulo" data-t="rotulo">Revista Tierra Santa</p>
+      <h1 data-t="titulo">Actualidad</h1>
+      <p class="ac-intro__texto" data-t="intro">Noticias de Tierra Santa, de la Custodia franciscana y de quienes la acompañan desde España y América.</p>
+      <form class="ac-buscar" id="buscar" role="search">
+        <input type="search" id="q" name="q" placeholder="Buscar noticias…" data-t-ph="buscar" aria-label="Buscar noticias" data-t-aria="buscar" autocomplete="off">
+        <button type="submit" data-t="buscarBoton">Buscar</button>
+      </form>
+      <div class="ac-anios" id="anios" role="group" aria-label="Año" data-t-aria="anio"></div>
+    </div>
+    <p class="ac-estado" id="estado" aria-live="polite"></p>
+    <div class="ac-rejilla" id="rejilla"></div>
+    <div class="ac-mas"><button type="button" id="mas" hidden data-t="mas">Cargar más noticias</button></div>
+  </section>
+
+  <article class="ac-noticia" id="noticia" hidden></article>
+</main>
+
+<footer class="ac-pie"><p>© Revista Tierra Santa · <a href="../" data-portada data-t="volverPortada">Volver a la portada</a></p></footer>
+
+<dialog class="ac-visor" id="visor"><img alt=""><button type="button" aria-label="Cerrar" data-t-aria="cerrar">✕</button></dialog>
+<noscript><p style="padding:24px;text-align:center"><a href="https://revistatierrasanta.com/actualidad/">revistatierrasanta.com/actualidad</a></p></noscript>
+<script type="module" src="actualidad.js"></script>
+</body>
+</html>
