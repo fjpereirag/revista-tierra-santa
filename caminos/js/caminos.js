@@ -23,8 +23,8 @@ const [ex0, ey0, ex1, ey1] = MAPA.extremos;
 el('rect', { class: 'm-mar', x: ex0 - 2000, y: ey0 - 2000, width: ex1 - ex0 + 4000, height: ey1 - ey0 + 4000 }, svg);
 MAPA.fondos.forEach((d, i) => el('path', { class: `m-fondo f${i + 1}`, d }, svg));
 const ret = el('g', { class: 'm-reticula' }, svg);
-for (let lon = 26; lon <= 50; lon += 2) { const [x] = P([lon, 0]); el('path', { d: `M${x} ${ey0}V${ey1}` }, ret); }
-for (let lat = 24; lat <= 40; lat += 2) { const [, y] = P([30, lat]); el('path', { d: `M${ex0} ${y}H${ex1}` }, ret); }
+for (let lon = -12; lon <= 56; lon += 2) { const [x] = P([lon, 0]); el('path', { d: `M${x} ${ey0}V${ey1}` }, ret); }
+for (let lat = 14; lat <= 52; lat += 2) { const [, y] = P([30, lat]); el('path', { d: `M${ex0} ${y}H${ex1}` }, ret); }
 const tierra = el('path', { class: 'm-tierra', d: MAPA.tierra }, svg);
 const defs = el('defs', {}, svg), clip = el('clipPath', { id: 'clip-tierra' }, defs);
 el('path', { d: MAPA.tierra }, clip);
@@ -36,8 +36,8 @@ const rios = el('path', { class: 'm-rio', d: MAPA.rios }, svg);
 const montes = MONTES.map((p) => { const [x, y] = P(p); const g = el('g', { class: 'm-monte', 'data-x': x, 'data-y': y }, svg); el('path', { d: 'M0 -7L6 3H-6Z' }, g); return g; });
 const etiquetas = LUGARES.map(([n, lon, lat, tipo]) => { const [x, y] = P([lon, lat]); const t = el('text', { class: `m-et ${tipo}`, x, y, 'text-anchor': 'middle' }, svg); t.textContent = n; t.dataset.tipo = tipo; return t; });
 const gRutas = el('g', {}, svg), gAvance = el('g', {}, svg), gParadas = el('g', {}, svg), gNombres = el('g', {}, svg);
-const halo = el('circle', { class: 'm-halo', r: 1, cx: -99, cy: -99 }, svg);
-const viajero = el('circle', { class: 'm-viajero', r: 1, cx: -99, cy: -99 }, svg);
+const halo = el('circle', { class: 'm-halo', r: 1, cx: -1e5, cy: -1e5 }, svg);
+const viajero = el('circle', { class: 'm-viajero', r: 1, cx: -1e5, cy: -1e5 }, svg);
 
 /* cada camino: su trazo completo (tenue) y la distancia recorrida en cada parada */
 for (const c of CAMINOS) {
@@ -57,12 +57,14 @@ for (const c of CAMINOS) {
 let vb = { x: 0, y: 0, w: W, h: H }, animando = null;
 const lado = () => ({ cw: svg.clientWidth || 1, ch: svg.clientHeight || 1 });
 const u = () => vb.w / lado().cw;                     // unidades del mapa por píxel de pantalla
-function maxW() { const { cw, ch } = lado(); return Math.max(W * 1.04, H * 1.04 * cw / ch); }
+/* el mapa llega de Hispania a Mesopotamia; la vista «todo» es la zona principal (Egipto–Mesopotamia), pero se puede alejar hasta los bordes */
+const anchoPrincipal = () => { const { cw, ch } = lado(); return Math.max(W * 1.04, H * 1.04 * cw / ch); };
+function maxW() { const { cw, ch } = lado(); return Math.min(ex1 - ex0, (ey1 - ey0) * cw / ch); }
 function ajusta(v) {
   const { cw, ch } = lado();
-  v.w = Math.min(Math.max(v.w, 22), maxW()); v.h = v.w * ch / cw;
-  const cx = Math.min(Math.max(v.x + v.w / 2, 0), W), cy = Math.min(Math.max(v.y + v.h / 2, 0), H);
-  v.x = cx - v.w / 2; v.y = cy - v.h / 2;
+  const cx = v.x + v.w / 2, cy = v.y + (v.h ?? v.w * ch / cw) / 2;   // si hay que limitar el tamaño, se conserva el centro
+  v.w = Math.min(Math.max(v.w, 22), maxW()); v.h = v.w * ch / cw; v.x = cx - v.w / 2; v.y = cy - v.h / 2;
+  v.x = Math.min(Math.max(v.x, ex0), ex1 - v.w); v.y = Math.min(Math.max(v.y, ey0), ey1 - v.h);   // nunca se ve el borde del mapa
   return v;
 }
 function pon(v) { vb = ajusta({ ...v }); svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); redibuja(); }
@@ -85,14 +87,18 @@ function huecos() {
   const { cw } = lado(), movil = cw < 600;
   return { izq: movil ? 22 : 40, der: movil ? 112 : 150, arr: movil ? 26 : 40, aba: (tiempo.offsetHeight || 50) + (movil ? 30 : 40) };
 }
-function encuadra(caja, minimo = 70, ms) {
+function anchoPara(caja, minimo = 70) {
   const { cw, ch } = lado(), h = huecos();
   const bw = Math.max(caja[2] - caja[0], 1), bh = Math.max(caja[3] - caja[1], 1);
-  const w = Math.min(Math.max(bw * cw / Math.max(cw - h.izq - h.der, 80), bh * cw / Math.max(ch - h.arr - h.aba, 80), minimo), maxW());
+  return Math.max(bw * cw / Math.max(cw - h.izq - h.der, 80), bh * cw / Math.max(ch - h.arr - h.aba, 80), minimo);
+}
+function encuadra(caja, minimo = 70, ms) {
+  const { cw } = lado(), h = huecos();
+  const w = Math.min(anchoPara(caja, minimo), maxW());
   const k = w / cw;   // unidades por píxel al final del vuelo
   vuela((caja[0] + caja[2]) / 2 + ((h.der - h.izq) / 2) * k, (caja[1] + caja[3]) / 2 + ((h.aba - h.arr) / 2) * k, w, ms);
 }
-const todo = () => vuela(W / 2, H / 2, maxW());
+const todo = () => vuela(W / 2, H / 2, anchoPrincipal());
 
 /* rueda, arrastre y pellizco */
 const dedos = new Map(); let arrastrado = false, inicio = null;
@@ -129,7 +135,8 @@ const suelta = (e) => { dedos.delete(e.pointerId); if (!dedos.size) svg.classLis
 svg.addEventListener('pointerup', suelta); svg.addEventListener('pointercancel', suelta);
 $('#mas').addEventListener('click', () => { escondeIntro(); vuela(vb.x + vb.w / 2, vb.y + vb.h / 2, vb.w / 1.7, 500); });
 $('#menos').addEventListener('click', () => { escondeIntro(); vuela(vb.x + vb.w / 2, vb.y + vb.h / 2, vb.w * 1.7, 500); });
-$('#ver-todo').addEventListener('click', () => { escondeIntro(); todo(); });
+$('#ver-todo').addEventListener('click', () => { escondeIntro(); const cj = CAMINOS.map((c) => c._caja), x0 = Math.min(...cj.map((b) => b[0])), x1 = Math.max(...cj.map((b) => b[2])), y0 = Math.min(...cj.map((b) => b[1])), y1 = Math.max(...cj.map((b) => b[3]));
+  vuela((x0 + x1) / 2, (y0 + y1) / 2 + 30, Math.max((x1 - x0) * 1.06, (y1 - y0) * 1.3 * lado().cw / lado().ch)); });   // todos los caminos, de Compostela a Mesopotamia
 addEventListener('resize', () => pon(vb));
 
 /* ================================================================ estado: qué camino y qué parada */
@@ -174,6 +181,11 @@ function colocaNombres() {
     for (const lado of [1, -1]) {   // primero a la derecha; si choca o se sale, a la izquierda
       const x0 = lado > 0 ? x + dx : x - dx - ancho, cj = [x0, y - alto / 2, x0 + ancho, y + alto / 2];
       if (dentro(cj) && !puestos.some((p) => !(cj[2] < p[0] || p[2] < cj[0] || cj[3] < p[1] || p[3] < cj[1]))) { caja = cj; t.setAttribute('text-anchor', lado > 0 ? 'start' : 'end'); t.setAttribute('x', lado > 0 ? x + dx : x - dx); break; }
+    }
+    if (!caja && t.classList.contains('es-actual')) {   // el nombre de la parada actual se ve siempre: hacia el lado con más sitio
+      const der = x < vb.x + vb.w / 2;
+      t.setAttribute('text-anchor', der ? 'start' : 'end'); t.setAttribute('x', der ? x + dx : x - dx);
+      caja = der ? [x + dx, y - alto / 2, x + dx + ancho, y + alto / 2] : [x - dx - ancho, y - alto / 2, x - dx, y + alto / 2];
     }
     t.setAttribute('y', y + 4.2 * k);
     t.style.display = caja ? '' : 'none';
@@ -221,7 +233,7 @@ function avanza(hasta) {
     if (f < 1) anVia = requestAnimationFrame(paso);
     else { halo.setAttribute('cx', q.x); halo.setAttribute('cy', q.y); }
   };
-  halo.setAttribute('cx', -99);
+  halo.setAttribute('cx', -1e5);
   anVia = requestAnimationFrame(paso);
 }
 
@@ -230,7 +242,7 @@ const biblia = (ref) => `https://www.biblegateway.com/passage/?search=${encodeUR
 const enlace = (c, i) => `${location.href.split('#')[0]}#${c.id}/${i + 1}`;
 
 function pintaLista() {
-  const cuantos = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince'][CAMINOS.length] || CAMINOS.length;
+  const cuantos = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince', 'Dieciséis', 'Diecisiete', 'Dieciocho', 'Diecinueve', 'Veinte'][CAMINOS.length] || CAMINOS.length;
   panel.innerHTML = `<p class="p-antes">${cuantos} caminos</p><h2 class="p-titulo">Elige un camino</h2>
     <p class="p-intro">Cada camino es una manera de buscar a Dios, o de dejarse encontrar por Él. Toca uno para recorrerlo parada a parada.</p>
     <ul class="p-lista">${CAMINOS.map((c) => `<li><button class="p-camino" type="button" data-c="${c.id}" style="--c:${c.color}">
@@ -290,11 +302,12 @@ function abre(c, i) {
   actual = c; parada = i;
   if (nuevo) recorrido = 0;
   marcaRutas(); pintaParadas(); pintaTiempo(); pintaFicha();
-  if (nuevo && i === 0) encuadra(c._caja, 80);
+  const cabe = anchoPara(c._caja, 80) <= maxW();   // los caminos largos (hasta Roma o Compostela) empiezan cerca de la primera parada
+  if (nuevo && i === 0 && cabe) encuadra(c._caja, 80);
   avanza(c._hasta[i]); redibuja();
   history.replaceState(null, '', `#${c.id}/${i + 1}`);
   colocaPanel(nuevo && i === 0 ? panel : panel.querySelector('.p-ficha'));
-  if (!nuevo || i > 0) acercaParada();
+  if (!nuevo || i > 0 || !cabe) acercaParada();
 }
 function ir(i) {
   if (!actual || i < 0 || i >= actual.paradas.length) return;
@@ -315,12 +328,15 @@ function acercaParada() {
   // tan cerca como pidan las paradas vecinas: en Galilea se acerca mucho, en el camino a Egipto se aleja
   const vis = [ps[parada - 1], ps[parada], ps[parada + 1]].filter(Boolean);
   const xs = vis.map((q) => q[0]), ys = vis.map((q) => q[1]);
-  encuadra([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 42, 1000);
-  void x; void y;
+  const caja = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  // si las vecinas quedan demasiado lejos (de Antioquía a Roma), se centra la parada con su entorno
+  if (anchoPara(caja, 42) > maxW() * .98) encuadra([x, y, x, y], Math.min(maxW() * .55, 700), 1000);
+  else encuadra(caja, 42, 1000);
+  
 }
 function cierra() {
   actual = null; parada = 0; recorrido = 0; cancelAnimationFrame(anVia);
-  viajero.setAttribute('cx', -99); halo.setAttribute('cx', -99);
+  viajero.setAttribute('cx', -1e5); halo.setAttribute('cx', -1e5);
   marcaRutas(); pintaParadas(); pintaLista(); pintaTiempo(); todo();
   history.replaceState(null, '', location.pathname + location.search);
 }
@@ -334,7 +350,7 @@ addEventListener('keydown', (e) => {
 
 /* ================================================================ arranque */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // que el navegador no nos mueva la página al recargar
-pon({ x: 0, y: 0, w: maxW() });
+pon({ x: W / 2 - anchoPrincipal() / 2, y: H / 2 - (anchoPrincipal() * lado().ch / lado().cw) / 2, w: anchoPrincipal() });
 pintaLista(); pintaTiempo(); pintaParadas(); marcaRutas(); redibuja();
 const [id, n] = decodeURIComponent(location.hash.slice(1)).split('/');
 const inicial = CAMINOS.find((c) => c.id === id);

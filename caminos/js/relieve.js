@@ -80,7 +80,7 @@ export function creaRelieve({ svg, capa, MAPA, url = URL_MOSAICO }) {
 
   // el fondo: toda la zona a poca resolución, una sola vez
   const [e0, f0, e1, f1] = MAPA.extremos;
-  const rb = rango(Z_BASE, { x: Math.max(e0, -150), y: Math.max(f0, -150), w: Math.min(e1, 1150) - Math.max(e0, -150), h: Math.min(f1, 850) - Math.max(f0, -150) });
+  const rb = rango(Z_BASE, { x: e0, y: f0, w: e1 - e0, h: f1 - f0 });
   for (let y = rb.y0; y <= rb.y1; y++) for (let x = rb.x0; x <= rb.x1; x++) pide(Z_BASE, x, y, gBase);
   siguiente();
 
