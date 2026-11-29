@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caminos hacia Dios · Revista Tierra Santa</title>
+<meta name="description" content="Un atlas de los caminos de la Biblia: Abrahán, el Éxodo, Elías, el destierro y Jesús, sobre el mapa de Egipto, el Sinaí, Tierra Santa y Mesopotamia.">
+<meta name="theme-color" content="#142131">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c40000' d='M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z'/%3E%3C/svg%3E">
+<meta property="og:title" content="Caminos hacia Dios">
+<meta property="og:description" content="Dios siempre va delante. Recorre los caminos de la Biblia sobre el mapa.">
+<link rel="stylesheet" href="css/caminos.css">
+<link rel="preload" href="fuentes/taviraj-300.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="cm-saltar" href="#panel">Ir al contenido</a>
+
+<header class="cm-cab">
+  <a class="cm-marca" href="../" aria-label="Revista Tierra Santa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg><span>Revista Tierra Santa</span></a>
+  <p class="cm-cab__titulo">Caminos hacia Dios</p>
+  <button class="cm-boton-vista" id="ver-todo" type="button">Ver todo el mapa</button>
+</header>
+
+<main class="cm">
+  <section class="cm-mapa" aria-label="Mapa de los caminos">
+    <svg id="mapa" role="img" aria-labelledby="mapa-t" preserveAspectRatio="xMidYMid meet">
+      <title id="mapa-t">Mapa de Egipto, el Sinaí, Tierra Santa y Mesopotamia con los caminos de la Biblia</title>
+    </svg>
+    <div class="cm-intro" id="intro">
+      <p class="cm-intro__antes">Un atlas de la Biblia</p>
+      <h1 class="cm-intro__titulo">Caminos<br><em>hacia Dios</em></h1>
+      <p class="cm-intro__texto">Abrahán sale de Ur. Israel cruza el mar. Elías huye al Horeb. Un pueblo vuelve del destierro. Y Dios mismo se hace caminante. Cinco caminos sobre el mapa, una misma certeza: <b>Dios siempre va delante</b>.</p>
+      <button class="cm-boton" id="empezar" type="button">Elegir un camino <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="cm-zoom" aria-label="Acercar y alejar">
+      <button type="button" id="mas" aria-label="Acercar">+</button>
+      <button type="button" id="menos" aria-label="Alejar">−</button>
+    </div>
+    <nav class="cm-tiempo" id="tiempo" aria-label="Los caminos en el tiempo"></nav>
+  </section>
+
+  <aside class="cm-panel" id="panel" tabindex="-1" aria-live="polite"></aside>
+</main>
+
+<noscript><p style="padding:24px">Esta página necesita JavaScript para mostrar el mapa.</p></noscript>
+<script type="module" src="js/caminos.js"></script>
+</body>
+</html>
