@@ -230,7 +230,8 @@ const biblia = (ref) => `https://www.biblegateway.com/passage/?search=${encodeUR
 const enlace = (c, i) => `${location.href.split('#')[0]}#${c.id}/${i + 1}`;
 
 function pintaLista() {
-  panel.innerHTML = `<p class="p-antes">Cinco caminos</p><h2 class="p-titulo">Elige un camino</h2>
+  const cuantos = ['Cero', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince'][CAMINOS.length] || CAMINOS.length;
+  panel.innerHTML = `<p class="p-antes">${cuantos} caminos</p><h2 class="p-titulo">Elige un camino</h2>
     <p class="p-intro">Cada camino es una manera de buscar a Dios, o de dejarse encontrar por Él. Toca uno para recorrerlo parada a parada.</p>
     <ul class="p-lista">${CAMINOS.map((c) => `<li><button class="p-camino" type="button" data-c="${c.id}" style="--c:${c.color}">
       <i></i><b>${esc(c.nombre)}</b><small>${esc(c.epoca)}<br>${c.paradas.length} paradas</small><span>${esc(c.subtitulo)}</span></button></li>`).join('')}</ul>`;
