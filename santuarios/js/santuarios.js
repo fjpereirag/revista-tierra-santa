@@ -270,7 +270,8 @@ function pintaFicha() {
       <p class="p-ficha__num">${esc(g.nombre)} · ${t('deN', { i: g.santuarios.indexOf(s.id) + 1, n: g.santuarios.length })}</p>
       <h2 class="p-ficha__lugar">${esc(s.nombre)}</h2>
       <figure class="sl-video"><video src="${s.video}" poster="${s.poster}" playsinline muted loop preload="metadata" ${quieto ? 'controls' : 'autoplay controls'}></video>
-        <figcaption>${t('videoIA')}</figcaption></figure>
+        <figcaption>${t(s.videoTipo === 'maqueta' ? 'videoMaqueta' : 'videoIA')}</figcaption></figure>
+      ${s.historia ? `<a class="sl-historia" href="${s.historia}${location.search}"><small>${t('historiaT')}</small><span>${t('historiaX')}</span><b>${t('historiaB')}</b></a>` : ''}
       <h4>${t('lugar')}</h4><p class="p-texto">${esc(s.intro)}</p>
       ${s.recuerda ? `<h4>${t('recuerda')}</h4><p class="p-texto">${esc(s.recuerda)}</p>` : ''}
       ${s.fijate ? `<h4>${t('fijate')}</h4><p class="p-texto">${esc(s.fijate)}</p>` : ''}

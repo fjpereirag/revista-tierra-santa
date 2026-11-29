@@ -281,6 +281,8 @@ export const SANTUARIOS = [
     {"n": 852, "pag": 15, "fecha": "2018", "s": "revista-no-852", "l": "852", "i": "img/hemeroteca/852.webp"}
    ]
   },
+  "historia": "historia-sepulcro/",
+  "videoTipo": "maqueta",
   "custodia": "https://www.custodia.org/es/sanctuaries/basilica-del-santo-sepulcro/"
  },
  {
