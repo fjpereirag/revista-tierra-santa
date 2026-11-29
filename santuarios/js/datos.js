@@ -256,7 +256,7 @@ export const SANTUARIOS = [
    35.2297222,
    31.7783333
   ],
-  "video": "media/sepulcro.mp4",
+  "video": "media/sepulcro-recorrido.mp4",
   "poster": "media/sepulcro.webp",
   "intro": "En la Ciudad Vieja de Jerusalén, esta basílica reúne dos lugares centrales para la fe cristiana: el Calvario y la tumba de Jesús.",
   "recuerda": "El Calvario recuerda su crucifixión. La tumba recuerda su sepultura y su resurrección. Por eso tantos peregrinos vienen aquí a rezar.",
