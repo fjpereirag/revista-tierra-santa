@@ -6,6 +6,21 @@ import { GRUPOS, SANTUARIOS, SIGLO } from './datos.js';
 import { L, t, numero, nombre, fecha, aplica, PORTADA, cambiaIdioma } from './idioma.js';
 
 await aplica(GRUPOS, SANTUARIOS, SIGLO);
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/* si se llega desde una parada de «Caminos hacia Dios» (?desde=camino/parada), un botón lleva de vuelta a ella */
+const DESDE = (() => { const d = new URLSearchParams(location.search).get('desde') || ''; return /^[\w-]+\/\d{1,2}$/.test(d) ? d : null; })();
+const ORIGEN = DESDE ? await (async () => {
+  const [cid, n] = DESDE.split('/'), o = { href: `../caminos/?l=${L}#${DESDE}`, camino: '', lugar: '' };
+  try {
+    const { CAMINOS } = await import('../../caminos/js/datos.js');
+    const c = CAMINOS.find((x) => x.id === cid); if (!c) return null;
+    o.camino = c.nombre; o.lugar = c.paradas[n - 1]?.lugar || '';
+    if (L !== 'es') { const x = (await import(`../../caminos/js/idiomas/${L}.js`)).default[cid]; if (x) { o.camino = x.n; o.lugar = x.p[n - 1]?.[0] || o.lugar; } }
+  } catch { /* sin nombres: el botón sigue funcionando */ }
+  return o;
+})() : null;
+const bloqueOrigen = () => ORIGEN ? `<a class="sl-origen" href="${ORIGEN.href}"><span aria-hidden="true">←</span><span><b>${esc(ORIGEN.camino ? t('volverCaminoA', { c: ORIGEN.camino }) : t('volverCamino'))}</b>${ORIGEN.lugar ? `<small>${esc(ORIGEN.lugar)}</small>` : ''}</span></a>` : '';
 document.title = `${t('titulo')} · Revista Tierra Santa`;
 document.querySelector('meta[name="description"]')?.setAttribute('content', t('desc'));
 document.querySelectorAll('[data-t]').forEach((e) => { e.innerHTML = t(e.dataset.t, { n: numero(SANTUARIOS.length) }); });
@@ -21,7 +36,6 @@ const $ = (s) => document.querySelector(s);
 const svg = $('#mapa'), panel = $('#panel'), intro = $('#intro');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const movil = () => matchMedia('(max-width: 860px)').matches;
-const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const YW = (lat) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
 const P = ([lon, lat]) => [((lon + 180) / 360 - MAPA.x0) * MAPA.s, (YW(lat) - MAPA.y0) * MAPA.s];
 function el(tag, at = {}, padre) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (padre) padre.append(e); return e; }
@@ -199,7 +213,7 @@ function tarjeta(s) {
 }
 function pintaLista() {
   const grupos = GRUPOS.filter((g) => (!regionVista || REGIONES.find((r) => r.id === regionVista).grupos.includes(g.id)) && (!lugarVisto || g.id === lugarVisto));
-  panel.innerHTML = `<p class="p-antes">${t('santuarios', { n: numero(SANTUARIOS.length) })}</p><h2 class="p-titulo">${t('panelTitulo')}</h2>
+  panel.innerHTML = `${bloqueOrigen()}<p class="p-antes">${t('santuarios', { n: numero(SANTUARIOS.length) })}</p><h2 class="p-titulo">${t('panelTitulo')}</h2>
     <p class="p-intro">${t('panelIntro')}</p>
     <div class="p-grupos" role="group" aria-label="${t('regionAria')}">
       <button type="button" data-r="" aria-pressed="${!regionVista && !lugarVisto}">${t('todos')}</button>
@@ -251,7 +265,7 @@ function bloqueRevista(s) {
 function pintaFicha() {
   const s = actual, g = grupoDe[s.id], i = ORDEN.indexOf(s);
   const wa = `https://wa.me/?text=${encodeURIComponent(`${s.nombre} · ${s.lugar}\n${t('whatsapp')}: ${location.href.split('#')[0]}#${s.id}`)}`;
-  panel.innerHTML = `<button class="p-volver" type="button" id="volver">${t('volver')}</button>
+  panel.innerHTML = `${bloqueOrigen()}<button class="p-volver" type="button" id="volver">${t('volver')}</button>
     <article class="p-ficha sl-ficha">
       <p class="p-ficha__num">${esc(g.nombre)} · ${t('deN', { i: g.santuarios.indexOf(s.id) + 1, n: g.santuarios.length })}</p>
       <h2 class="p-ficha__lugar">${esc(s.nombre)}</h2>
@@ -267,6 +281,7 @@ function pintaFicha() {
         ${s.custodia ? `<a href="${s.custodia}" target="_blank" rel="noopener">${t('custodia')}</a>` : ''}
         <a href="${wa}" target="_blank" rel="noopener">${t('compartir')}</a>
       </div>
+      ${bloqueOrigen()}
       <div class="p-nav">
         <button type="button" id="ant" ${i === 0 ? 'disabled' : ''}>${t('anterior')}</button>
         <button type="button" class="siguiente" id="sig" ${i === ORDEN.length - 1 ? 'disabled' : ''}>${t('siguiente')}</button>
@@ -286,7 +301,7 @@ function abre(id) {
   const g = grupoDe[id], [x, y] = g._xy;
   vuela(x + 12 * u() * (vb.w > 60 ? 0 : 1), y, g.santuarios.length > 1 ? 26 : 34);
   history.replaceState(null, '', `#${id}`);
-  colocaPanel(panel.querySelector('.p-ficha'));
+  colocaPanel(panel.querySelector('.sl-origen') || panel.querySelector('.p-ficha'));
 }
 /* en el móvil el mapa se queda arriba: lo que hay que leer empieza justo debajo */
 function colocaPanel(objetivo) {

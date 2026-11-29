@@ -47,5 +47,5 @@ try {
 
 export function santuariosDe(camino, parada) {
   return (ENLACES[`${camino}/${parada}`] || []).filter((id) => NOMBRES[id])
-    .map((id) => ({ id, nombre: NOMBRES[id][0], lugar: NOMBRES[id][1], href: `../santuarios/?l=${L}#${id}`, foto: `../santuarios/media/${id}.webp` }));
+    .map((id) => ({ id, nombre: NOMBRES[id][0], lugar: NOMBRES[id][1], href: `../santuarios/?l=${L}&desde=${camino}/${parada}#${id}`, foto: `../santuarios/media/${id}.webp` }));
 }

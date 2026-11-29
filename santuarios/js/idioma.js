@@ -38,6 +38,7 @@ const UI = {
     revistaN: 'Revista nº {n}', portadaN: 'Portada del nº {n}',
     custodia: 'Ficha en la Custodia ↗', compartir: 'Compartir por WhatsApp', anterior: '← Anterior', siguiente: 'Siguiente →',
     whatsapp: 'Santos Lugares custodiados por los franciscanos',
+    volverCamino: 'Volver al camino', volverCaminoA: 'Volver al camino «{c}»',
   },
   en: {
     titulo: 'Holy Places', antes: 'Custody of the Holy Land', h1a: 'Holy', h1b: 'Places',
@@ -56,6 +57,7 @@ const UI = {
     revistaN: 'Magazine no. {n}', portadaN: 'Cover of no. {n}',
     custodia: 'Custody page ↗', compartir: 'Share on WhatsApp', anterior: '← Previous', siguiente: 'Next →',
     whatsapp: 'Holy Places cared for by the Franciscans',
+    volverCamino: 'Back to the journey', volverCaminoA: 'Back to the journey «{c}»',
   },
   it: {
     titulo: 'Luoghi Santi', antes: 'Custodia di Terra Santa', h1a: 'Luoghi', h1b: 'Santi',
@@ -74,6 +76,7 @@ const UI = {
     revistaN: 'Rivista n. {n}', portadaN: 'Copertina del n. {n}',
     custodia: 'Scheda della Custodia ↗', compartir: 'Condividi su WhatsApp', anterior: '← Precedente', siguiente: 'Avanti →',
     whatsapp: 'Luoghi Santi custoditi dai francescani',
+    volverCamino: 'Torna al cammino', volverCaminoA: 'Torna al cammino «{c}»',
   },
   pt: {
     titulo: 'Lugares Santos', antes: 'Custódia da Terra Santa', h1a: 'Lugares', h1b: 'Santos',
@@ -92,6 +95,7 @@ const UI = {
     revistaN: 'Revista nº {n}', portadaN: 'Capa do nº {n}',
     custodia: 'Página da Custódia ↗', compartir: 'Compartilhar no WhatsApp', anterior: '← Anterior', siguiente: 'Seguinte →',
     whatsapp: 'Lugares Santos guardados pelos franciscanos',
+    volverCamino: 'Voltar ao caminho', volverCaminoA: 'Voltar ao caminho «{c}»',
   },
 };
 export function t(clave, vars = {}) {
