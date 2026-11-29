@@ -282,7 +282,7 @@ export const SANTUARIOS = [
    ]
   },
   "historia": "historia-sepulcro/",
-  "videoTipo": "maqueta",
+  "videoTipo": "recorrido",
   "custodia": "https://www.custodia.org/es/sanctuaries/basilica-del-santo-sepulcro/"
  },
  {

@@ -38,7 +38,7 @@ const UI = {
     revistaN: 'Revista nº {n}', portadaN: 'Portada del nº {n}',
     custodia: 'Ficha en la Custodia ↗', compartir: 'Compartir por WhatsApp', anterior: '← Anterior', siguiente: 'Siguiente →',
     whatsapp: 'Santos Lugares custodiados por los franciscanos',
-    videoMaqueta: 'Maqueta animada: el mismo corte del terreno del año 33 a hoy.', historiaT: 'La iglesia a lo largo de la historia', historiaX: 'Del huerto con una tumba nueva a la basílica de hoy, en cinco épocas. Gira la maqueta y recorre cada momento.', historiaB: 'Ver cómo se construyó →',
+    videoMaqueta: 'Recorrido del peregrino por la basílica, con fotografías de Wikimedia Commons.', historiaT: 'La iglesia a lo largo de la historia', historiaX: 'Del huerto con una tumba nueva a la basílica de hoy, en cinco épocas: con un vídeo de la maqueta y la maqueta para girarla tú.', historiaB: 'Ver cómo se construyó →',
     volverCamino: 'Volver al camino', volverCaminoA: 'Volver al camino «{c}»',
   },
   en: {
@@ -58,7 +58,7 @@ const UI = {
     revistaN: 'Magazine no. {n}', portadaN: 'Cover of no. {n}',
     custodia: 'Custody page ↗', compartir: 'Share on WhatsApp', anterior: '← Previous', siguiente: 'Next →',
     whatsapp: 'Holy Places cared for by the Franciscans',
-    videoMaqueta: 'Animated model: the same section of ground from AD 33 to today.', historiaT: 'The church through history', historiaX: 'From a garden with a new tomb to today’s basilica, in five periods. Turn the model and explore each moment (in Spanish).', historiaB: 'See how it was built →',
+    videoMaqueta: 'A pilgrim’s route through the basilica, with photographs from Wikimedia Commons.', historiaT: 'The church through history', historiaX: 'From a garden with a new tomb to today’s basilica, in five periods. Turn the model and explore each moment (in Spanish).', historiaB: 'See how it was built →',
     volverCamino: 'Back to the journey', volverCaminoA: 'Back to the journey «{c}»',
   },
   it: {
@@ -78,7 +78,7 @@ const UI = {
     revistaN: 'Rivista n. {n}', portadaN: 'Copertina del n. {n}',
     custodia: 'Scheda della Custodia ↗', compartir: 'Condividi su WhatsApp', anterior: '← Precedente', siguiente: 'Avanti →',
     whatsapp: 'Luoghi Santi custoditi dai francescani',
-    videoMaqueta: 'Plastico animato: la stessa sezione del terreno dal 33 a oggi.', historiaT: 'La chiesa attraverso la storia', historiaX: 'Dal giardino con una tomba nuova alla basilica di oggi, in cinque epoche. Ruota il plastico e scopri ogni momento (in spagnolo).', historiaB: 'Guarda come è stata costruita →',
+    videoMaqueta: 'Il percorso del pellegrino nella basilica, con fotografie di Wikimedia Commons.', historiaT: 'La chiesa attraverso la storia', historiaX: 'Dal giardino con una tomba nuova alla basilica di oggi, in cinque epoche. Ruota il plastico e scopri ogni momento (in spagnolo).', historiaB: 'Guarda come è stata costruita →',
     volverCamino: 'Torna al cammino', volverCaminoA: 'Torna al cammino «{c}»',
   },
   pt: {
@@ -98,7 +98,7 @@ const UI = {
     revistaN: 'Revista nº {n}', portadaN: 'Capa do nº {n}',
     custodia: 'Página da Custódia ↗', compartir: 'Compartilhar no WhatsApp', anterior: '← Anterior', siguiente: 'Seguinte →',
     whatsapp: 'Lugares Santos guardados pelos franciscanos',
-    videoMaqueta: 'Maquete animada: o mesmo corte do terreno do ano 33 até hoje.', historiaT: 'A igreja ao longo da história', historiaX: 'Do jardim com um túmulo novo à basílica de hoje, em cinco épocas. Gire a maquete e percorra cada momento (em espanhol).', historiaB: 'Ver como foi construída →',
+    videoMaqueta: 'O percurso do peregrino pela basílica, com fotografias da Wikimedia Commons.', historiaT: 'A igreja ao longo da história', historiaX: 'Do jardim com um túmulo novo à basílica de hoje, em cinco épocas. Gire a maquete e percorra cada momento (em espanhol).', historiaB: 'Ver como foi construída →',
     volverCamino: 'Voltar ao caminho', volverCaminoA: 'Voltar ao caminho «{c}»',
   },
 };
