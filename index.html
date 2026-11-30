@@ -240,7 +240,7 @@
   </div>
 </section>
 
-<!-- ============ PIEDRAS QUE HABLAN (arqueología): al bajar, el corte excava de hoy al siglo I ============ -->
+<!-- ============ PIEDRAS QUE HABLAN (arqueología): seis lugares como seis estratos que se desplazan al bajar ============ -->
 <section class="ts-piedras" aria-label="Piedras que hablan">
   <div class="ts-contenedor ts-piedras__par">
     <div class="ts-piedras__texto">
@@ -249,22 +249,14 @@
       <p class="ts-entra">Seis lugares santos, capa sobre capa. Bajamos con los arqueólogos franciscanos desde lo que se ve hoy hasta el siglo I, separando lo seguro de lo que se cree.</p>
       <a class="ts-boton ts-boton--rojo ts-entra" href="arqueologia/">Leer los artículos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="ts-piedras__obra ts-entra">
-      <a class="ts-piedras__corte" href="arqueologia/" tabindex="-1" aria-hidden="true" style="--c0:0;--c1:0;--c2:0"><img class="ts-piedras__capa" src="arqueologia/media/cafarnaum-1.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"><img class="ts-piedras__capa" src="arqueologia/media/cafarnaum-2.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"><img class="ts-piedras__capa" src="arqueologia/media/cafarnaum-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"><img class="ts-piedras__capa" src="arqueologia/media/cafarnaum-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"><i class="ts-piedras__linea"></i></a>
-      <ol class="ts-piedras__estratos" aria-hidden="true"><li class="es-actual">Hoy</li><li>Siglo V</li><li>Siglo IV</li><li>Siglo I</li></ol>
-      <p class="ts-piedras__pie">Cafarnaúm · La casa de Pedro <span>Recreación artística hipotética</span></p>
-    </div>
+    <a class="ts-piedras__corte ts-entra" href="arqueologia/" tabindex="-1" aria-hidden="true"><span class="ts-piedras__banda" data-dir="1"><img src="arqueologia/media/cafarnaum-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 55%"><b>Cafarnaúm</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="arqueologia/media/nazaret-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Nazaret</b></span><span class="ts-piedras__banda" data-dir="1"><img src="arqueologia/media/getsemani-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 60%"><b>Getsemaní</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="arqueologia/media/belen-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Belén</b></span><span class="ts-piedras__banda" data-dir="1"><img src="arqueologia/media/tabga-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:45% 60%"><b>Tabga</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="arqueologia/media/nebo-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:55% 55%"><b>Monte Nebo</b></span></a>
     <script>(() => {
       const c = document.querySelector('.ts-piedras__corte'); if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const et = document.querySelectorAll('.ts-piedras__estratos li'); let pendiente = false;
+      const bandas = c.querySelectorAll('.ts-piedras__banda'); let pendiente = false;
       const pinta = () => {
         pendiente = false; const r = c.getBoundingClientRect(), h = innerHeight;
-        const p = Math.min(1, Math.max(0, (h * .8 - r.top) / (h * .6 + r.height)));
-        const q = p * 3;
-        for (let i = 0; i < 3; i++) c.style.setProperty('--c' + i, Math.min(1, Math.max(0, q - i)).toFixed(4));
-        const a = Math.min(3, Math.floor(q + .5)); et.forEach((e, i) => e.classList.toggle('es-actual', i === a));
-        c.style.setProperty('--l', (q % 1 === 0 || q >= 3) ? 0 : 1);
-        c.style.setProperty('--y', ((q >= 3 ? 1 : q % 1) * 100).toFixed(2) + '%');
+        const p = Math.min(1, Math.max(0, (h - r.top) / (h + r.height))) - .5;
+        bandas.forEach((b, i) => b.style.setProperty('--x', (b.dataset.dir * p * (7 + i % 3 * 2)).toFixed(2) + '%'));
       };
       addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
       addEventListener('resize', pinta); pinta();

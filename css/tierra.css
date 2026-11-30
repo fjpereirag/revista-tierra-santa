@@ -872,26 +872,22 @@ html.ts-con-cursor, html.ts-con-cursor a, html.ts-con-cursor button, html.ts-con
   .ts-caminos--claro .ts-caminos__par { grid-template-columns: 1fr; }
 }
 
-/* ---------- Piedras que hablan (arqueología): fondo tierra; al bajar, un corte excava la imagen de hoy al siglo I ---------- */
+/* ---------- Piedras que hablan (arqueología): fondo tierra; seis lugares en bandas, como estratos, que se desplazan al bajar ---------- */
 .ts-piedras { --ts-tierra: #33281f; position: relative; overflow: hidden; background: var(--ts-tierra); color: #ece3d3; }
 .ts-piedras__par { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding-block: clamp(48px, 6vw, 96px); }
 .ts-piedras__titulo { margin: 10px 0 16px; font-family: var(--ts-serif); font-weight: 200; font-size: clamp(38px, 2.2rem + 1.6vw, 62px); line-height: 1.04; color: #fff; letter-spacing: -.015em; }
 .ts-piedras__texto p:not(.ts-rotulo) { margin: 0 0 26px; max-width: 34em; font-size: 16px; line-height: 1.7; color: #ddd2bf; }
-.ts-piedras__corte { position: relative; display: block; aspect-ratio: 1400 / 787; border-radius: 18px; overflow: hidden; background: #241c16; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(205, 180, 143, .28); }
-.ts-piedras__capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ts-piedras__capa:nth-child(4) { clip-path: inset(calc(var(--c0) * 100%) 0 0 0); }
-.ts-piedras__capa:nth-child(3) { clip-path: inset(calc(var(--c1) * 100%) 0 0 0); }
-.ts-piedras__capa:nth-child(2) { clip-path: inset(calc(var(--c2) * 100%) 0 0 0); }
-.ts-piedras__linea { position: absolute; left: 0; right: 0; top: var(--y, 0%); height: 2px; margin-top: -1px; background: var(--ts-oro-claro); box-shadow: 0 0 18px 2px rgba(205, 180, 143, .55); opacity: var(--l, 0); transition: opacity .3s; pointer-events: none; }
-.ts-piedras__estratos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin: 18px 0 0; padding: 0; counter-reset: e; }
-.ts-piedras__estratos li { position: relative; padding-top: 14px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(236, 227, 211, .45); transition: color .4s; }
-.ts-piedras__estratos li::before { content: ''; position: absolute; left: 0; right: 10px; top: 0; height: 2px; background: rgba(205, 180, 143, .22); transition: background-color .4s; }
-.ts-piedras__estratos li.es-actual { color: var(--ts-oro-claro); }
-.ts-piedras__estratos li.es-actual::before { background: var(--ts-oro-claro); }
-.ts-piedras__pie { margin-top: 14px; font-family: var(--ts-serif); font-style: italic; font-weight: 300; font-size: 15px; color: #cfc3ae; }
-.ts-piedras__pie span { display: block; font-family: var(--ts-sans); font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(236, 227, 211, .5); }
+.ts-piedras__corte { display: flex; flex-direction: column; gap: 3px; aspect-ratio: 1400 / 860; border-radius: 18px; overflow: hidden; background: #1f1812; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(205, 180, 143, .28); }
+.ts-piedras__banda { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; transition: flex-grow .8s var(--ts-curva); }
+.ts-piedras__banda img { position: absolute; top: 50%; left: -10%; width: 120%; max-width: none; height: auto; min-height: 100%; aspect-ratio: 1400 / 787; object-fit: cover; translate: var(--x, 0) -50%; filter: saturate(.9); transition: filter .6s; }
+.ts-piedras__banda::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31, 24, 18, .7), transparent 45%); pointer-events: none; }
+.ts-piedras__banda b { position: absolute; z-index: 1; left: 16px; top: 50%; translate: 0 -50%; font-family: var(--ts-serif); font-weight: 300; font-size: clamp(14px, .8rem + .4vw, 19px); color: #fff; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+@media (hover: hover) {
+  .ts-piedras__corte:hover .ts-piedras__banda img { filter: saturate(.55) brightness(.75); }
+  .ts-piedras__corte .ts-piedras__banda:hover { flex-grow: 3.2; }
+  .ts-piedras__corte .ts-piedras__banda:hover img { filter: none; }
+}
 @media (max-width: 860px) {
   .ts-piedras__par { grid-template-columns: 1fr; }
-  .ts-piedras__obra { order: -1; }
-  .ts-piedras__estratos li { font-size: 10.5px; letter-spacing: .08em; }
+  .ts-piedras__corte { order: -1; aspect-ratio: 4 / 3.4; }
 }
