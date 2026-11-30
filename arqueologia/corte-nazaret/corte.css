@@ -96,8 +96,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ct-fuentes { display: none; }
   .ct-rotulo span { font-size: 9px; } .ct-rotulo span i { display: none; }
 }
+/* mientras carga la maqueta: un círculo que gira */
+.ct-escena:empty::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; border: 2px solid rgba(166, 133, 99, .3); border-top-color: var(--oro); border-radius: 50%; animation: ct-gira 1s linear infinite; }
+@keyframes ct-gira { to { transform: rotate(1turn); } }
 /* dentro del artículo (iframe): solo la escena */
-body.incrustado { background: #f5f1e5; }
+.incrustado, .incrustado body { background: #f5f1e5; }
 .incrustado .ct-cab, .incrustado .ct-titular, .incrustado .ct-epocas, .incrustado .ct-ficha, .incrustado .ct-herramientas, .incrustado .ct-fuentes, .incrustado .ct-dialogo { display: none; }
 .incrustado .ct { inset: 0; }
 .incrustado .ct-rotulo span { font-size: 9.5px; } .incrustado .ct-rotulo span i { font-size: 12px; }

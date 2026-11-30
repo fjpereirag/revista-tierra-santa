@@ -563,7 +563,7 @@ function ajusta() {
   render.setSize(w, h, false); render.domElement.style.width = w + 'px'; render.domElement.style.height = h + 'px';
   camara.aspect = w / h;
   camara.fov = w < 900 ? 44 : 32; // en el móvil, más campo
-  if (w < 900 && !document.body.classList.contains('incrustado')) camara.setViewOffset(w, h, 0, h * 0.16, w, h); else camara.clearViewOffset();
+  if (w < 900 && !document.documentElement.classList.contains('incrustado')) camara.setViewOffset(w, h, 0, h * 0.16, w, h); else camara.clearViewOffset();
   camara.updateProjectionMatrix();
 }
 // las vistas están pensadas para una pantalla ancha: en el móvil (vertical) la cámara se aleja y en el artículo (sin paneles) se acerca
