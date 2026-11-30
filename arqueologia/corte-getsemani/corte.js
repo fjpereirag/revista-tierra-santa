@@ -585,6 +585,7 @@ ponFase('todas');
 // El artículo manda la época que se está leyendo con postMessage({ corte: 0..3 | 'todas' }).
 const PARAM = new URLSearchParams(location.search), INCRUSTADO = PARAM.has('incrustado');
 if (INCRUSTADO || matchMedia('(max-width: 900px)').matches) { render.setPixelRatio(Math.min(devicePixelRatio, 1.5)); sol.shadow.mapSize.set(2048, 2048); } // más ligero en el móvil
+if (PARAM.has('pagina')) mandos.enableZoom = false; // dentro del artículo, la rueda baja por la página
 if (INCRUSTADO) {
   document.body.classList.add('incrustado');
   if ((PARAM.get('l') || 'es') !== 'es') document.body.classList.add('sin-etiquetas'); // los rótulos están en español

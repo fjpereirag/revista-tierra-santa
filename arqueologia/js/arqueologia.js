@@ -7,7 +7,10 @@
 
   const corte = document.querySelector('.aq-corte');
   const linea = [...document.querySelectorAll('.aq-escenario__linea li')];
-  if (corte) {
+  // en el ordenador el corte va entero (con su cuadro de texto y sus botones); en el móvil, solo la escena, que sigue a la lectura
+  const pc = matchMedia('(min-width: 901px)').matches;
+  if (corte) corte.src = pc ? corte.dataset.pc : corte.dataset.movil;
+  if (corte && !pc) {
     const ti = document.querySelector('.aq-escenario__titulo'), tiInicial = ti ? ti.textContent : '';
     let actual = 'todas', listo = false;
     const manda = () => { if (listo) corte.contentWindow.postMessage({ corte: actual }, location.origin); };

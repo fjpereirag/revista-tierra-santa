@@ -96,6 +96,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ct-fuentes { display: none; }
   .ct-rotulo span { font-size: 9px; } .ct-rotulo span i { display: none; }
 }
+/* dentro del artículo, en el ordenador: el corte entero, sin la cabecera (ya está la del artículo) */
+.pagina .ct-cab, .pagina #captura { display: none; }
+.pagina .ct { inset: 0; }
 /* abierto desde el artículo («Ver el corte en 3D»): sin el cuadro de texto, que ya está en el artículo */
 .sin-ficha .ct-ficha, .sin-ficha #captura { display: none; }
 /* mientras carga la maqueta: un círculo que gira */
