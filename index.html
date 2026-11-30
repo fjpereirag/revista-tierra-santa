@@ -223,13 +223,14 @@
       <p class="ts-entra">Dieciocho caminos de la Biblia sobre el mapa, de Abrahán a los apóstoles. Recórrelos parada a parada, con la Palabra, una foto de cada lugar y una pregunta para rezar.</p>
       <a class="ts-boton ts-boton--rojo ts-entra" href="caminos/">Recorrer los caminos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <a class="ts-caminos__mapa ts-entra" href="caminos/" tabindex="-1" aria-hidden="true"><img src="img/caminos/mapa.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"></a>
+    <a class="ts-caminos__mapa ts-entra" href="caminos/" tabindex="-1" aria-hidden="true"><video class="ts-caminos__video" poster="img/caminos/mapa.webp" width="1400" height="788" autoplay muted loop playsinline preload="metadata"><source src="img/caminos/caminos-mapa.webm" type="video/webm"><source src="img/caminos/caminos-mapa.mp4" type="video/mp4"></video></a>
   </div>
 </section>
 
 <section class="ts-caminos ts-caminos--claro" aria-label="Santos Lugares">
   <div class="ts-contenedor ts-caminos__par">
-    <a class="ts-caminos__mapa ts-entra" href="santuarios/" tabindex="-1" aria-hidden="true"><img src="img/santuarios/mosaico.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"></a>
+    <a class="ts-caminos__mapa ts-entra" href="santuarios/" tabindex="-1" aria-hidden="true"><video class="ts-caminos__video" poster="img/santuarios/mosaico.webp" width="1400" height="788" autoplay muted loop playsinline preload="metadata"><source src="img/santuarios/santuarios-mosaico.webm" type="video/webm"><source src="img/santuarios/santuarios-mosaico.mp4" type="video/mp4"></video></a>
+    <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelectorAll('.ts-caminos__video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });</script>
     <div class="ts-caminos__texto">
       <p class="ts-rotulo ts-entra">Nuevo · Custodia de Tierra Santa</p>
       <h2 class="ts-caminos__titulo" data-palabras>Santos Lugares</h2>

@@ -210,13 +210,14 @@
       <p class="ts-entra">Eighteen biblical journeys on the map, from Abraham to the apostles. Follow them stop by stop, with the Word, a photo of each place and a question to pray with.</p>
       <a class="ts-boton ts-boton--rojo ts-entra" href="../caminos/?l=en">Explore the journeys<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <a class="ts-caminos__mapa ts-entra" href="../caminos/?l=en" tabindex="-1" aria-hidden="true"><img src="../img/caminos/mapa.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"></a>
+    <a class="ts-caminos__mapa ts-entra" href="../caminos/?l=en" tabindex="-1" aria-hidden="true"><video class="ts-caminos__video" poster="../img/caminos/mapa.webp" width="1400" height="788" autoplay muted loop playsinline preload="metadata"><source src="../img/caminos/caminos-mapa.webm" type="video/webm"><source src="../img/caminos/caminos-mapa.mp4" type="video/mp4"></video></a>
   </div>
 </section>
 
 <section class="ts-caminos ts-caminos--claro" aria-label="Holy Places">
   <div class="ts-contenedor ts-caminos__par">
-    <a class="ts-caminos__mapa ts-entra" href="../santuarios/?l=en" tabindex="-1" aria-hidden="true"><img src="../img/santuarios/mosaico.webp" alt="" width="1400" height="787" loading="lazy" decoding="async"></a>
+    <a class="ts-caminos__mapa ts-entra" href="../santuarios/?l=en" tabindex="-1" aria-hidden="true"><video class="ts-caminos__video" poster="../img/santuarios/mosaico.webp" width="1400" height="788" autoplay muted loop playsinline preload="metadata"><source src="../img/santuarios/santuarios-mosaico.webm" type="video/webm"><source src="../img/santuarios/santuarios-mosaico.mp4" type="video/mp4"></video></a>
+    <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.querySelectorAll('.ts-caminos__video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });</script>
     <div class="ts-caminos__texto">
       <p class="ts-rotulo ts-entra">New · Custody of the Holy Land</p>
       <h2 class="ts-caminos__titulo" data-palabras>Holy Places</h2>
