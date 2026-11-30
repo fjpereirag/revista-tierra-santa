@@ -563,11 +563,11 @@ function ajusta() {
   render.setSize(w, h, false); render.domElement.style.width = w + 'px'; render.domElement.style.height = h + 'px';
   camara.aspect = w / h;
   camara.fov = w < 900 ? 44 : 32; // en el móvil, más campo
-  if (w < 900 && !document.documentElement.classList.contains('incrustado')) camara.setViewOffset(w, h, 0, h * 0.16, w, h); else camara.clearViewOffset();
+  if (w < 900 && !document.documentElement.classList.contains('incrustado') && !document.documentElement.classList.contains('sin-ficha')) camara.setViewOffset(w, h, 0, h * 0.16, w, h); else camara.clearViewOffset();
   camara.updateProjectionMatrix();
 }
 // las vistas están pensadas para una pantalla ancha: en el móvil (vertical) la cámara se aleja y en el artículo (sin paneles) se acerca
-function factorVista() { const k = 0.51 / (Math.tan(camara.fov * Math.PI / 360) * camara.aspect); return Math.pow(Math.min(2.6, Math.max(0.72, k)), 0.9); }
+function factorVista() { const k = 0.51 / (Math.tan(camara.fov * Math.PI / 360) * camara.aspect); return Math.pow(Math.min(2.6, Math.max(0.72, k)), 0.9) * (k > 1 && document.documentElement.classList.contains('sin-ficha') ? 0.8 : 1); }
 addEventListener('resize', ajusta); ajusta();
 
 camara.position.set(70, 55, 80); mandos.target.set(0, 8, 0);

@@ -96,6 +96,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ct-fuentes { display: none; }
   .ct-rotulo span { font-size: 9px; } .ct-rotulo span i { display: none; }
 }
+/* abierto desde el artículo («Ver el corte en 3D»): sin el cuadro de texto, que ya está en el artículo */
+.sin-ficha .ct-ficha, .sin-ficha #captura { display: none; }
 /* mientras carga la maqueta: un círculo que gira */
 .ct-escena:empty::after { content: ''; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; border: 2px solid rgba(166, 133, 99, .3); border-top-color: var(--oro); border-radius: 50%; animation: ct-gira 1s linear infinite; }
 @keyframes ct-gira { to { transform: rotate(1turn); } }
