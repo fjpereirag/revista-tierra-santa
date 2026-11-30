@@ -871,3 +871,27 @@ html.ts-con-cursor, html.ts-con-cursor a, html.ts-con-cursor button, html.ts-con
   .ts-caminos__mapa { order: -1; }
   .ts-caminos--claro .ts-caminos__par { grid-template-columns: 1fr; }
 }
+
+/* ---------- Piedras que hablan (arqueología): fichas en vertical, escalonadas como estratos ---------- */
+.ts-piedras { position: relative; overflow: hidden; padding-block: clamp(56px, 7vw, 112px); background: var(--ts-papel); color: var(--ts-tinta); }
+.ts-piedras::before { content: ''; position: absolute; inset: auto 0 0; height: 62%; pointer-events: none;
+  background: repeating-linear-gradient(180deg, transparent 0 46px, rgba(166, 133, 99, .14) 46px 47px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%); }
+.ts-piedras > .ts-contenedor { position: relative; }
+.ts-piedras__cab { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: clamp(20px, 4vw, 64px); margin-bottom: clamp(32px, 4vw, 56px); }
+.ts-piedras__titulo { margin-top: 10px; font-family: var(--ts-serif); font-weight: 200; font-size: clamp(44px, 2.4rem + 2.4vw, 84px); line-height: 1; color: var(--ts-tinta); letter-spacing: -.02em; }
+.ts-piedras__texto p { margin: 0 0 22px; max-width: 34em; font-size: 16px; line-height: 1.7; color: var(--ts-pizarra); }
+.ts-piedras__capas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); align-items: start; }
+.ts-piedras__capa:nth-child(even) { margin-top: clamp(24px, 3vw, 48px); }
+.ts-piedras__capa a { display: block; }
+.ts-piedras__foto { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5; background: var(--ts-crema); box-shadow: 0 24px 44px -30px rgba(20, 33, 49, .6), 0 0 0 1px rgba(20, 33, 49, .06); }
+.ts-piedras__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ts-curva); }
+.ts-piedras__capa a:hover .ts-piedras__foto img, .ts-piedras__capa a:focus-visible .ts-piedras__foto img { transform: scale(1.06); }
+.ts-piedras__num { display: block; margin-top: 14px; font-family: var(--ts-serif); font-style: italic; font-weight: 200; font-size: 15px; color: var(--ts-oro); }
+.ts-piedras__lugar { display: block; margin-top: 2px; font-family: var(--ts-serif); font-weight: 300; font-size: clamp(19px, 1rem + .5vw, 24px); line-height: 1.15; color: var(--ts-tinta); }
+.ts-piedras__que { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ts-pizarra); opacity: .7; }
+@media (max-width: 960px) {
+  .ts-piedras__cab { grid-template-columns: 1fr; align-items: start; }
+  .ts-piedras__capas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(170px, 44%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-inline: calc(var(--ts-margen) * -1); padding-inline: var(--ts-margen); scroll-padding-inline: var(--ts-margen); }
+  .ts-piedras__capa { scroll-snap-align: start; }
+}
