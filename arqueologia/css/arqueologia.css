@@ -1,0 +1,170 @@
+/* PIEDRAS QUE HABLAN · Arqueología de los lugares santos
+   Mismos colores y letras que la web de la Revista Tierra Santa (ver caminos/css/caminos.css y css/tierra.css) */
+@font-face { font-family: 'Montserrat'; font-weight: 300 700; font-display: swap; src: url('../fuentes/montserrat-300-700.woff2') format('woff2'); }
+@font-face { font-family: 'Taviraj'; font-weight: 300; font-display: swap; src: url('../fuentes/taviraj-300.woff2') format('woff2'); }
+@font-face { font-family: 'Taviraj'; font-weight: 300; font-style: italic; font-display: swap; src: url('../fuentes/taviraj-300-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Taviraj'; font-weight: 500; font-display: swap; src: url('../fuentes/taviraj-500.woff2') format('woff2'); }
+
+:root {
+  --tinta: #142131; --pizarra: #293945; --papel: #faf9f1; --crema: #f5f1e5; --oro: #a68563; --oro-claro: #cdb48f; --cruz: #c40000;
+  --azul: #4f6f8f; --linea: rgba(20, 33, 49, .12);
+  --serif: 'Taviraj', Georgia, serif; --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --curva: cubic-bezier(.22, 1, .36, 1);
+  --cab: 60px; --ancho: 1240px; --margen: clamp(20px, 4vw, 56px); --seccion: clamp(64px, 11vh, 120px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--cab) + 12px); }
+body { font: 400 16px/1.7 var(--sans); color: var(--tinta); background: var(--papel); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cruz); outline-offset: 3px; }
+.aq-saltar { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--tinta); color: #fff; padding: 8px 14px; border-radius: 8px; }
+.aq-saltar:focus { left: 8px; }
+.aq-c { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen); }
+
+/* ---------- cabecera (igual que Caminos hacia Dios) */
+.aq-cab { position: sticky; top: 0; z-index: 20; height: var(--cab); display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 3vw, 32px);
+  background: rgba(250, 249, 241, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.aq-marca { display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--pizarra); min-height: 44px; }
+.aq-marca svg { width: 16px; height: 16px; fill: var(--cruz); flex: none; }
+.aq-cab__titulo { margin: 0 auto; font: 300 22px/1 var(--serif); letter-spacing: .01em; text-decoration: none; }
+.aq-cab__boton { border: 1px solid var(--linea); border-radius: 99px; padding: 8px 14px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.aq-cab__boton:hover { border-color: var(--tinta); }
+
+/* ---------- textos comunes */
+.aq-antes { margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--cruz); }
+.aq-h1 { margin: 0; font: 300 clamp(44px, 6.6vw, 92px)/.98 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.aq-h1 em { color: var(--oro); }
+.aq-h2 { margin: 0; font: 300 clamp(32px, 4vw, 52px)/1.05 var(--serif); text-wrap: balance; }
+.aq-entradilla { max-width: 34em; margin: 22px 0 0; font-size: 17px; color: var(--pizarra); }
+.aq-boton { display: inline-flex; align-items: center; gap: 10px; border-radius: 99px; padding: 14px 24px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .03em; text-decoration: none; transition: transform .3s var(--curva), background-color .3s; }
+.aq-boton:hover { transform: translateY(-2px); background: var(--pizarra); }
+.aq-boton--rojo { background: var(--cruz); } .aq-boton--rojo:hover { background: #a30000; }
+
+/* etiquetas de los cuatro planos */
+.aq-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.aq-et { display: inline-block; border-radius: 99px; padding: 4px 11px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border: 1px solid; white-space: nowrap; }
+.aq-et--dato { color: #7d6142; border-color: var(--oro-claro); background: #fff; }
+.aq-et--biblia { color: var(--cruz); border-color: rgba(196, 0, 0, .35); background: #fff; }
+.aq-et--tradicion { color: var(--azul); border-color: rgba(79, 111, 143, .4); background: #fff; }
+.aq-et--hipotesis { color: var(--pizarra); border-color: rgba(41, 57, 69, .3); border-style: dashed; background: transparent; }
+
+/* ---------- portada del apartado */
+.aq-entrada { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(40px, 7vh, 80px) 0 var(--seccion); }
+.aq-entrada__foto { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 11; background: var(--crema); box-shadow: 0 30px 60px -40px rgba(20, 33, 49, .55); }
+.aq-entrada__foto img { width: 100%; height: 100%; object-fit: cover; }
+.aq-pie-foto { position: absolute; left: 12px; bottom: 10px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.aq-lista { padding: 0 0 var(--seccion); }
+.aq-lista__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
+.aq-lista__cab small { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--oro); }
+.aq-items { list-style: none; margin: 0; padding: 0; }
+.aq-item a { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 220px); gap: clamp(18px, 3vw, 40px); align-items: center; padding: 34px 0; border-bottom: 1px solid var(--linea); text-decoration: none; }
+.aq-item__num { font: 300 34px/1 var(--serif); color: var(--oro); }
+.aq-item__lugar { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--cruz); }
+.aq-item h3 { margin: 6px 0 10px; font: 300 clamp(28px, 3.4vw, 44px)/1.05 var(--serif); transition: color .3s; }
+.aq-item p { margin: 0; max-width: 40em; color: var(--pizarra); }
+.aq-item__epocas { margin-top: 10px !important; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--oro) !important; }
+.aq-item__ir { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; color: var(--tinta); }
+.aq-item__foto { aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: var(--crema); }
+.aq-item__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--curva); }
+.aq-item a:hover h3 { color: var(--cruz); }
+.aq-item a:hover .aq-item__foto img { transform: scale(1.04); }
+.aq-metodo { background: var(--crema); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); padding: var(--seccion) 0; }
+.aq-metodo .aq-c { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); }
+.aq-reglas { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.aq-reglas > li { counter-increment: r; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 20px 0; border-top: 1px solid var(--linea); color: var(--pizarra); }
+.aq-reglas > li::before { content: counter(r, upper-roman); font: 300 24px/1.2 var(--serif); color: var(--oro); }
+.aq-reglas b { color: var(--tinta); font-weight: 600; }
+
+/* ---------- artículo */
+.aq-art-cab { padding: clamp(36px, 6vh, 70px) 0 28px; }
+.aq-art-cab .aq-entradilla { font-size: 18px; max-width: 38em; }
+.aq-art-foto { margin: 0 auto; max-width: var(--ancho); padding: 0 var(--margen); }
+.aq-art-foto figure { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 21 / 9; background: var(--crema); }
+.aq-art-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 45%); }
+.aq-texto { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 60px); padding: var(--seccion) 0; }
+.aq-texto__lado { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--oro); line-height: 1.8; }
+.aq-texto__lado b { display: block; color: var(--tinta); letter-spacing: .02em; }
+.aq-prosa p { margin: 0 0 1.1em; max-width: 38em; font: 300 19px/1.75 var(--serif); color: var(--tinta); }
+.aq-prosa p:first-child::first-letter { float: left; font: 500 4.2em/.8 var(--serif); padding: .08em .1em 0 0; color: var(--cruz); }
+
+/* fases: imagen fija a la izquierda, texto que pasa a la derecha */
+.aq-fases { border-top: 1px solid var(--linea); }
+.aq-fases .aq-c { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); }
+.aq-escena { position: sticky; top: var(--cab); height: calc(100svh - var(--cab)); display: flex; align-items: center; }
+.aq-marco { position: relative; width: 100%; aspect-ratio: var(--marco, 16 / 10); max-height: calc(100svh - var(--cab) - 48px); margin: 0 auto; border-radius: 18px; overflow: hidden; background: var(--crema); box-shadow: 0 30px 60px -40px rgba(20, 33, 49, .55); }
+.aq-marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.05); transition: opacity 1s var(--curva), transform 2.4s var(--curva); }
+.aq-marco img.es-actual { opacity: 1; transform: none; }
+.aq-marco__pasos { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; }
+.aq-marco__pasos i { width: 26px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .55); transition: background-color .4s; }
+.aq-marco__pasos i.es-actual { background: var(--cruz); }
+.aq-fase { min-height: calc(100svh - var(--cab)); display: flex; flex-direction: column; justify-content: center; padding: 56px 0; }
+.aq-fase__num { font: 600 11px/1 var(--sans); color: var(--oro); letter-spacing: .26em; text-transform: uppercase; }
+.aq-fase__fecha { margin: 8px 0 0; font: 300 italic 20px/1.2 var(--serif); color: var(--cruz); }
+.aq-fase h2 { margin: 8px 0 16px; font: 300 clamp(32px, 3.4vw, 46px)/1.05 var(--serif); }
+.aq-fase p { margin: 0 0 12px; color: var(--pizarra); }
+.aq-fase__movil { display: none; }
+
+.aq-cita { padding: var(--seccion) 0; text-align: center; background: var(--crema); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.aq-cita blockquote { margin: 0 auto; max-width: 22em; font: 300 italic clamp(28px, 3.6vw, 48px)/1.2 var(--serif); }
+.aq-cita blockquote::before, .aq-cita blockquote::after { color: var(--oro); }
+.aq-cita blockquote::before { content: '«'; } .aq-cita blockquote::after { content: '»'; }
+.aq-cita p { margin: 16px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
+
+.aq-seguro { padding: var(--seccion) 0; }
+.aq-seguro .aq-c { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); }
+.aq-seguro__lista { list-style: none; margin: 0; padding: 0; }
+.aq-seguro__lista li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-top: 1px solid var(--linea); color: var(--pizarra); }
+.aq-seguro__lista li:last-child { border-bottom: 1px solid var(--linea); }
+.aq-seguro__lista .aq-et { justify-self: start; align-self: start; margin-top: 3px; }
+
+.aq-video { padding: 0 0 var(--seccion); }
+.aq-video .aq-c { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.aq-video video { width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--tinta); margin-left: auto; object-fit: cover; }
+.aq-video p { color: var(--pizarra); max-width: 30em; }
+
+.aq-fuentes { padding: var(--seccion) 0; border-top: 1px solid var(--linea); }
+.aq-fuentes .aq-c { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); }
+.aq-fuentes ol { margin: 0; padding-left: 20px; color: var(--pizarra); }
+.aq-fuentes li { margin-bottom: 10px; }
+.aq-fuentes li a { color: var(--tinta); text-decoration-color: var(--oro-claro); text-underline-offset: 3px; }
+.aq-nota { margin: 20px 0 0; padding-left: 14px; border-left: 3px solid var(--oro-claro); font-size: 13px; color: var(--pizarra); }
+
+.aq-mas { border-top: 1px solid var(--linea); padding: 36px 0; }
+.aq-mas .aq-c { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.aq-mas a { font: 300 24px/1.3 var(--serif); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.aq-mas a small { font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+.aq-mas a:hover { color: var(--cruz); }
+
+.aq-pie { background: var(--tinta); color: #d8cbb6; padding: 36px 0; font-size: 13px; }
+.aq-pie .aq-c { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+.aq-pie a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.aq-pie svg { width: 14px; height: 14px; fill: var(--cruz); }
+
+/* apariciones */
+.aq-aparece { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--curva), transform 1s var(--curva); }
+.aq-aparece.es-visible { opacity: 1; transform: none; }
+
+/* ---------- móvil */
+@media (max-width: 900px) {
+  .aq-cab__titulo { font-size: 18px; }
+  .aq-cab__boton { display: none; }
+  .aq-entrada, .aq-metodo .aq-c, .aq-texto, .aq-seguro .aq-c, .aq-video .aq-c, .aq-fuentes .aq-c { grid-template-columns: minmax(0, 1fr); }
+  .aq-entrada__foto { order: -1; }
+  .aq-item a { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .aq-item__foto { order: -1; aspect-ratio: 16 / 10; }
+  .aq-item__num { display: none; }
+  .aq-fases .aq-c { grid-template-columns: minmax(0, 1fr); }
+  .aq-escena { display: none; }
+  .aq-fase { min-height: 0; padding: 40px 0; border-bottom: 1px solid var(--linea); }
+  .aq-fase__movil { display: block; margin: 0 0 18px; border-radius: 14px; width: 100%; aspect-ratio: var(--marco-movil, 16 / 10); object-fit: cover; }
+  .aq-seguro__lista li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .aq-video video { margin: 0 auto; }
+  .aq-art-foto figure { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 520px) { .aq-marca span { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aq-aparece, .aq-marco img { transition: opacity .15s; transform: none; }
+}
