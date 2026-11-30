@@ -295,3 +295,17 @@ a { color: inherit; }
   .aq-items .aq-item__foto { position: relative; }
   .aq-items .aq-item__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
 }
+
+/* el corte en 3D dentro del escenario (iframe a corte-<lugar>/?incrustado=1) */
+.aq-escenario__marco--corte { background: #f5f1e5; }
+.aq-corte { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.aq-escenario__marco--corte figcaption { color: var(--tinta, #142131); text-shadow: 0 0 6px #fffdf6; pointer-events: none; }
+.aq-corte__abrir { position: absolute; right: 10px; bottom: 8px; padding: 7px 12px; border-radius: 99px; background: rgba(20, 33, 49, .86); color: #fff; text-decoration: none;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; min-height: 32px; display: inline-flex; align-items: center; gap: 6px; }
+.aq-corte__abrir:hover { background: var(--cruz, #c40000); }
+.aq-escenario__linea button { all: unset; display: block; width: 100%; cursor: pointer; box-sizing: border-box; }
+.aq-escenario__linea button:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .aq-corte__abrir { right: 6px; bottom: 6px; padding: 5px 9px; font-size: 9px; min-height: 28px; }
+  .aq-escenario__marco--corte figcaption { display: none; }
+}

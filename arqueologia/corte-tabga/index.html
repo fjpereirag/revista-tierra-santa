@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabga en corte · Piedras que hablan · Revista Tierra Santa</title>
+<meta name="description" content="Tabga, en corte: cuatro épocas, una sobre otra, alrededor de la roca del Primado.">
+<meta name="theme-color" content="#142131">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c40000' d='M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="corte.css?v=20261201a">
+<link rel="preload" href="../fuentes/taviraj-300.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="ct-cab">
+  <a class="ct-marca" href="../../" aria-label="Revista Tierra Santa, portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg><span>Revista Tierra Santa</span></a>
+  <p class="ct-cab__titulo"><a href="../">Piedras que hablan</a> <span>· Tabga en corte</span></p>
+</header>
+
+<main class="ct">
+  <div id="escena" class="ct-escena" aria-label="Corte en 3D de la roca del Primado en Tabga, con sus cuatro épocas"></div>
+  <div id="rotulos" class="ct-rotulos" aria-hidden="true"></div>
+
+  <section class="ct-titular">
+    <p class="ct-antes">Tabga · Galilea</p>
+    <h1 class="ct-h1">La roca del <em>Primado</em>, en corte</h1>
+    <p class="ct-recreacion">Recreación artística hipotética · planta según la excavación de S. Loffreda (SBF, 1969)</p>
+  </section>
+
+  <nav class="ct-epocas" aria-label="Épocas">
+    <button type="button" data-fase="todas" aria-pressed="true"><b>Todas</b><span>las capas</span></button>
+    <button type="button" data-fase="0" aria-pressed="false"><b>Siglo I</b><span>la orilla</span></button>
+    <button type="button" data-fase="1" aria-pressed="false"><b>Siglos II-IV</b><span>la cantera</span></button>
+    <button type="button" data-fase="2" aria-pressed="false"><b>Siglo IV</b><span>la capilla</span></button>
+    <button type="button" data-fase="3" aria-pressed="false"><b>Hoy</b><span>el Primado</span></button>
+  </nav>
+
+  <article class="ct-ficha" id="ficha" aria-live="polite">
+    <p class="ct-ficha__fase" id="f-fase"></p>
+    <h2 id="f-titulo"></h2>
+    <div id="f-texto"></div>
+    <ul class="ct-etiquetas" id="f-etiquetas"></ul>
+    <p class="ct-ficha__base" id="f-base"></p>
+  </article>
+
+  <div class="ct-herramientas">
+    <button type="button" id="cortar" aria-pressed="true">Cortar</button>
+    <button type="button" id="etiquetas" aria-pressed="true" title="Mostrar u ocultar los rótulos">Etiquetas</button>
+    <button type="button" id="tejados" aria-pressed="false" title="Al ver una época, los tejados se vuelven transparentes para ver el interior">Tejados</button>
+    <button type="button" id="girar" aria-pressed="false">Girar</button>
+    <button type="button" id="captura">Imagen para Gemini</button>
+  </div>
+
+  <dialog class="ct-dialogo" id="dialogo">
+    <h2>Imagen de referencia para Gemini</h2>
+    <p>Se ha descargado <b id="d-nombre"></b>. En Gemini, adjúntala y pega este texto:</p>
+    <textarea id="d-prompt" rows="12" readonly></textarea>
+    <div class="ct-dialogo__botones">
+      <button type="button" id="d-copiar" class="ct-boton ct-boton--rojo">Copiar el texto</button>
+      <button type="button" id="d-cerrar" class="ct-boton">Cerrar</button>
+    </div>
+  </dialog>
+</main>
+
+<footer class="ct-fuentes">
+  <b>Fuentes:</b>
+  M. Luca, <a href="https://sbf.custodia.org/sites/default/files/2025-12/Luca%20-%20Tabgha.%20Primato%202024.pdf" target="_blank" rel="noopener">Tabgha. Santuario del Primato</a> (SBF, 2024) ·
+  S. Loffreda, <i>Scavi di Et-Tabgha</i> (SBF, 1970) ·
+  Custodia de Tierra Santa, <a href="https://www.custodia.org/en/sanctuaries/tabgha" target="_blank" rel="noopener">Tabgha</a>.
+  Muro este de la capilla antigua, alturas, cubiertas, situación de la cantera y medidas de la capilla de 1933: aproximados.
+</footer>
+
+<script type="module" src="corte.js?v=20261201a"></script>
+</body>
+</html>

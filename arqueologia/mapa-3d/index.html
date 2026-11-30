@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piedras que hablan · Los lugares en el mapa 3D · Revista Tierra Santa</title>
+<meta name="description" content="Los seis lugares de «Piedras que hablan» sobre el relieve real de Tierra Santa, en 3D.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#142131">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c40000' d='M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="mapa-3d.css?v=20261130a">
+<link rel="preload" href="../fuentes/taviraj-300.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="m3-cab">
+  <a class="m3-marca" href="../../" aria-label="Revista Tierra Santa, portada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v8h8v4h-8v8h-4v-8H2v-4h8z"/></svg><span>Revista Tierra Santa</span></a>
+  <p class="m3-cab__titulo"><a href="../">Piedras que hablan</a> <span>· en el mapa 3D</span></p>
+  <span class="m3-prueba" title="Página de prueba, no enlazada desde la web">Prueba</span>
+</header>
+
+<main class="m3">
+  <div id="mapa" class="m3-mapa" aria-label="Mapa 3D de Tierra Santa con los seis lugares"></div>
+  <div class="m3-velo" id="velo"><p>Levantando el relieve de Tierra Santa…</p></div>
+
+  <aside class="m3-panel" aria-labelledby="t-lugares">
+    <div class="m3-panel__cab">
+      <p class="m3-antes">Arqueología de los lugares santos</p>
+      <h1 class="m3-h1" id="t-lugares">Los lugares, <em>sobre la tierra</em></h1>
+      <p class="m3-entradilla">Cada artículo, en su sitio: con el relieve real, para ver dónde se alzan las piedras que hablan.</p>
+      <div class="m3-acciones">
+        <button class="m3-boton m3-boton--rojo" id="recorrer" type="button">Recorrer los seis <span aria-hidden="true">→</span></button>
+        <button class="m3-boton m3-boton--claro" id="conjunto" type="button">Vista de conjunto</button>
+      </div>
+    </div>
+    <ol class="m3-lista" id="lista"></ol>
+    <div class="m3-ajustes">
+      <div class="m3-fondos" role="group" aria-label="Fondo del mapa">
+        <button type="button" data-fondo="satelite" aria-pressed="true">Satélite</button>
+        <button type="button" data-fondo="relieve" aria-pressed="false">Relieve</button>
+      </div>
+      <label class="m3-relieve">Relieve <input type="range" id="exag" min="1" max="4" step="0.5" value="1.8"> <output id="exag-v">×1,8</output></label>
+    </div>
+  </aside>
+
+  <article class="m3-ficha" id="ficha" hidden aria-live="polite">
+    <button class="m3-ficha__cerrar" id="cerrar" type="button" aria-label="Cerrar la ficha">×</button>
+    <figure class="m3-ficha__foto"><img id="f-foto" alt="" width="720" height="405"><figcaption>Recreación artística hipotética</figcaption></figure>
+    <div class="m3-ficha__texto">
+      <p class="m3-ficha__lugar"><span id="f-num"></span> · <span id="f-lugar"></span></p>
+      <h2 id="f-titulo"></h2>
+      <p id="f-texto"></p>
+      <p class="m3-ficha__datos"><span id="f-altura"></span><span id="f-epocas"></span></p>
+      <a class="m3-boton m3-boton--rojo" id="f-ir" href="#">Leer el artículo <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</main>
+
+<footer class="m3-creditos">
+  Mapa 3D adaptado de <a href="https://github.com/benja-admin/nepsis-interactive-maps" target="_blank" rel="noopener">Nepsis Ministries</a> (licencia MIT) ·
+  <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a> · relieve NASA SRTM (Tilezen) · imágenes Esri, Maxar
+</footer>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="lugares.js?v=20261130b"></script>
+<script src="mapa-3d.js?v=20261130d"></script>
+</body>
+</html>
