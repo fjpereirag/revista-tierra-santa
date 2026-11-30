@@ -233,10 +233,10 @@
     <div class="ts-piedras__texto">
       <p class="ts-rotulo ts-rotulo--claro ts-entra">Novità · Archeologia dei luoghi santi</p>
       <h2 class="ts-piedras__titulo" data-palabras>Pietre che parlano</h2>
-      <p class="ts-entra">Sei luoghi santi, strato dopo strato. Con gli archeologi francescani scendiamo da ciò che si vede oggi fino al I secolo, distinguendo ciò che è certo da ciò che si crede. Articoli in spagnolo.</p>
-      <a class="ts-boton ts-boton--rojo ts-entra" href="../arqueologia/">Leggi gli articoli<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p class="ts-entra">Sei luoghi santi, strato dopo strato. Con gli archeologi francescani scendiamo da ciò che si vede oggi fino al I secolo, distinguendo ciò che è certo da ciò che si crede.</p>
+      <a class="ts-boton ts-boton--rojo ts-entra" href="../arqueologia/it/">Leggi gli articoli<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
-    <a class="ts-piedras__corte ts-entra" href="../arqueologia/" tabindex="-1" aria-hidden="true"><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/cafarnaum-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 55%"><b>Cafarnao</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/nazaret-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Nazaret</b></span><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/getsemani-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 60%"><b>Getsemani</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/belen-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Betlemme</b></span><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/tabga-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:45% 60%"><b>Tabgha</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/nebo-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:55% 55%"><b>Monte Nebo</b></span></a>
+    <a class="ts-piedras__corte ts-entra" href="../arqueologia/it/" tabindex="-1" aria-hidden="true"><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/cafarnaum-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 55%"><b>Cafarnao</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/nazaret-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Nazaret</b></span><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/getsemani-4.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 60%"><b>Getsemani</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/belen-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:50% 50%"><b>Betlemme</b></span><span class="ts-piedras__banda" data-dir="1"><img src="../arqueologia/media/tabga-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:45% 60%"><b>Tabgha</b></span><span class="ts-piedras__banda" data-dir="-1"><img src="../arqueologia/media/nebo-3.webp" alt="" width="1400" height="787" loading="lazy" decoding="async" style="object-position:55% 55%"><b>Monte Nebo</b></span></a>
     <script>(() => {
       const c = document.querySelector('.ts-piedras__corte'); if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const bandas = c.querySelectorAll('.ts-piedras__banda'); let pendiente = false;
@@ -247,6 +247,10 @@
       };
       addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
       addEventListener('resize', pinta); pinta();
+      if (matchMedia('(hover: hover)').matches) return;   // en el móvil, sin ratón: se abre una banda tras otra
+      let n = 0, reloj = 0;
+      const abre = () => { bandas.forEach((b, i) => b.classList.toggle('es-abierta', i === n)); n = (n + 1) % bandas.length; };
+      new IntersectionObserver(([e]) => { clearInterval(reloj); if (e.isIntersecting) { abre(); reloj = setInterval(abre, 2600); } }).observe(c);
     })();</script>
   </div>
 </section>

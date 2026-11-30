@@ -260,6 +260,10 @@
       };
       addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
       addEventListener('resize', pinta); pinta();
+      if (matchMedia('(hover: hover)').matches) return;   // en el móvil, sin ratón: se abre una banda tras otra
+      let n = 0, reloj = 0;
+      const abre = () => { bandas.forEach((b, i) => b.classList.toggle('es-abierta', i === n)); n = (n + 1) % bandas.length; };
+      new IntersectionObserver(([e]) => { clearInterval(reloj); if (e.isIntersecting) { abre(); reloj = setInterval(abre, 2600); } }).observe(c);
     })();</script>
   </div>
 </section>

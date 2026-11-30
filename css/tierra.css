@@ -887,7 +887,11 @@ html.ts-con-cursor, html.ts-con-cursor a, html.ts-con-cursor button, html.ts-con
   .ts-piedras__corte .ts-piedras__banda:hover { flex-grow: 3.2; }
   .ts-piedras__corte .ts-piedras__banda:hover img { filter: none; }
 }
+.ts-piedras__banda.es-abierta { flex-grow: 3.2; }
+.ts-piedras__corte:has(.es-abierta) .ts-piedras__banda:not(.es-abierta) img { filter: saturate(.55) brightness(.75); }
 @media (max-width: 860px) {
   .ts-piedras__par { grid-template-columns: 1fr; }
-  .ts-piedras__corte { order: -1; aspect-ratio: 4 / 3.4; }
+  .ts-piedras__corte { order: -1; aspect-ratio: 3 / 4; }
+  .ts-piedras__banda img { left: -15%; width: 130%; }
+  .ts-piedras__banda b { left: 14px; font-size: 17px; }
 }
