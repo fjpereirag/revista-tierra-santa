@@ -99,6 +99,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* dentro del artículo, en el ordenador: el corte entero, sin la cabecera (ya está la del artículo) */
 .pagina .ct-cab, .pagina #captura { display: none; }
 .pagina .ct { inset: 0; }
+.pagina .ct-herramientas { left: auto; right: clamp(16px, 2vw, 28px); top: 22px; bottom: auto; } /* dentro del artículo, arriba a la derecha: no se montan con las épocas */
 /* abierto desde el artículo («Ver el corte en 3D»): sin el cuadro de texto, que ya está en el artículo */
 .sin-ficha .ct-ficha, .sin-ficha #captura { display: none; }
 /* mientras carga la maqueta: un círculo que gira */

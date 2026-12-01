@@ -312,9 +312,10 @@ a { color: inherit; }
 
 /* en el ordenador: arriba, el corte entero con su cuadro de texto y sus botones (corte-<lugar>/?pagina=1); debajo, el artículo */
 @media (min-width: 901px) {
-  .aq-art { display: block; }
-  .aq-escenario { position: relative; top: auto; height: calc(100dvh - var(--cab)); padding: 0; background: #f5f1e5; }
+  /* el corte fijo a la izquierda (con sus botones, sin su cuadro de texto) y el artículo a la derecha, con scroll */
+  .aq-art { grid-template-columns: minmax(0, 1fr) clamp(400px, 34vw, 560px); }
+  .aq-escenario { padding: 0; background: #f5f1e5; }
   .aq-escenario__cab, .aq-escenario__linea, .aq-escenario__marco figcaption, .aq-corte__abrir { display: none; }
   .aq-escenario__marco { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-  .aq-panel { max-width: 780px; margin: 0 auto; border-left: 0; }
+}
 }

@@ -7,10 +7,10 @@
 
   const corte = document.querySelector('.aq-corte');
   const linea = [...document.querySelectorAll('.aq-escenario__linea li')];
-  // en el ordenador el corte va entero (con su cuadro de texto y sus botones); en el móvil, solo la escena, que sigue a la lectura
+  // en el ordenador el corte va fijo a la izquierda con sus botones y el texto a la derecha; en el móvil, solo la escena. En los dos sigue a la lectura
   const pc = matchMedia('(min-width: 901px)').matches;
   if (corte) corte.src = pc ? corte.dataset.pc : corte.dataset.movil;
-  if (corte && !pc) {
+  if (corte) {
     const ti = document.querySelector('.aq-escenario__titulo'), tiInicial = ti ? ti.textContent : '';
     let actual = 'todas', listo = false;
     const manda = () => { if (listo) corte.contentWindow.postMessage({ corte: actual }, location.origin); };
@@ -23,7 +23,7 @@
       const t = n === 'todas' ? tiInicial : linea[n] && linea[n].dataset.titulo;
       if (ti && t && ti.textContent !== t) ti.textContent = t;
     };
-    // la parte del texto que cruza la línea por debajo del corte (en el móvil el corte ocupa la parte de arriba)
+    // la parte del texto que cruza el centro de la pantalla (en el móvil, la línea por debajo del corte)
     const ob = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       const v = e.target.dataset.foto; pon(v === 'todas' ? 'todas' : Number(v));

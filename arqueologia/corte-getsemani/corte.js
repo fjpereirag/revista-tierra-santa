@@ -591,13 +591,15 @@ if (INCRUSTADO) {
   if ((PARAM.get('l') || 'es') !== 'es') document.body.classList.add('sin-etiquetas'); // los rótulos están en español
   mandos.enableZoom = false; // la rueda del ratón mueve la página, no la cámara
   if (matchMedia('(pointer: coarse)').matches) { mandos.enabled = false; render.domElement.style.touchAction = 'pan-y'; } // en el móvil, el dedo desplaza la página
-  addEventListener('message', (ev) => {
-    if (ev.origin !== location.origin || !ev.data || ev.data.corte === undefined) return;
-    const f = ev.data.corte === 'todas' ? 'todas' : Number(ev.data.corte);
-    if (f !== fase && (f === 'todas' || epocas[f])) ponFase(f);
-  });
   ajusta();
 }
+
+// el artículo manda la época que se está leyendo
+addEventListener('message', (ev) => {
+  if (ev.origin !== location.origin || !ev.data || ev.data.corte === undefined) return;
+  const f = ev.data.corte === 'todas' ? 'todas' : Number(ev.data.corte);
+  if (f !== fase && (f === 'todas' || epocas[f])) ponFase(f);
+});
 
 const reloj = new THREE.Clock();
 render.setAnimationLoop(() => {
